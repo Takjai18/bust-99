@@ -1,0 +1,18 @@
+name = "bust-99"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+account_id = "db0374b37171e14e52b085a4b4f0d1dc"
+workers_dev = true
+
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = ["/ws/*", "/api/*"]
+
+[[durable_objects.bindings]]
+name = "GAME_ROOMS"
+class_name = "Bust99Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Bust99Room"]

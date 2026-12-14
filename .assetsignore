@@ -1,0 +1,15 @@
+worker.js
+wrangler.toml
+README.md
+.assetsignore
+feature_list.json
+package.json
+package-lock.json
+.env*
+.DS_Store
+*.md
+*.test.js
+*.mjs
+.git
+.github
+node_modules

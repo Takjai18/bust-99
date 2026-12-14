@@ -1,0 +1,3025 @@
+<!DOCTYPE html>
+<html lang="zh-HK"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>💥 爆煲九十九 | 破冰卡牌大戰</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&amp;display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer=""></script>
+  
+  <style>
+    :root {
+      --bg-page: #FFFDF0;
+      --bg-pattern: radial-gradient(rgba(17, 17, 17, 0.08) 1.5px, transparent 1.5px);
+      --bg-surface: #FFFFFF;
+      --accent-yellow: #FFE500;
+      --accent-coral: #FF4D4D;
+      --accent-cobalt: #2563EB;
+      --accent-mint: #22C55E;
+      --accent-purple: #A855F7;
+      --accent-orange: #FF8A00;
+      --ink-black: #111111;
+      --text-primary: #111111;
+      --text-muted: #404040;
+      --border-thick: 3px solid #111111;
+      --radius-card: 16px;
+      --radius-btn: 12px;
+      --shadow-hard: 5px 5px 0 #111111;
+      --shadow-hard-sm: 3px 3px 0 #111111;
+      --font-display: 'Noto Sans TC', 'PingFang HK', 'Microsoft JhengHei', sans-serif;
+      --font-body: 'Noto Sans TC', 'PingFang HK', 'Microsoft JhengHei', sans-serif;
+      --z-hud: 150;
+      --z-action: 300;
+      --z-modal: 500;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-page);
+      background-image: var(--bg-pattern);
+      background-size: 18px 18px;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* Top Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: var(--z-hud);
+      background: var(--bg-surface);
+      border-bottom: var(--border-thick);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-yellow);
+      border: var(--border-thick);
+      border-radius: 10px;
+      padding: 4px 12px;
+      box-shadow: var(--shadow-hard-sm);
+      transform: rotate(-1.5deg);
+    }
+
+    .room-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #111111;
+      color: var(--accent-yellow);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.85rem;
+      font-weight: 900;
+    }
+
+    .conn-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-mint);
+      display: inline-block;
+    }
+    .conn-dot.offline { background: var(--accent-coral); }
+    .conn-dot.reconnecting { background: var(--accent-yellow); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Neo-Brutalist Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 0.92rem;
+      color: var(--ink-black);
+      background: var(--bg-surface);
+      border: var(--border-thick);
+      border-radius: var(--radius-btn);
+      box-shadow: var(--shadow-hard-sm);
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+      text-decoration: none;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--ink-black);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink-black);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      box-shadow: 2px 2px 0 var(--ink-black);
+    }
+
+    .btn-sm { min-height: 38px; padding: 6px 11px; font-size: 0.85rem; }
+    .btn-lg { min-height: 54px; padding: 12px 22px; font-size: 1.1rem; box-shadow: var(--shadow-hard); }
+
+    .btn-yellow { background: var(--accent-yellow); color: var(--ink-black); }
+    .btn-coral { background: var(--accent-coral); color: #FFFFFF; }
+    .btn-cobalt { background: var(--accent-cobalt); color: #FFFFFF; }
+    .btn-mint { background: var(--accent-mint); color: var(--ink-black); }
+    .btn-purple { background: var(--accent-purple); color: #FFFFFF; }
+    .btn-dark { background: var(--ink-black); color: var(--accent-yellow); }
+
+    /* Main Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
+
+    .card-box {
+      background: var(--bg-surface);
+      border: var(--border-thick);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-hard);
+      padding: 20px;
+    }
+
+    .sticker-title {
+      display: inline-block;
+      background: var(--accent-yellow);
+      border: var(--border-thick);
+      border-radius: 10px;
+      padding: 4px 14px;
+      font-weight: 900;
+      font-size: 1.1rem;
+      box-shadow: var(--shadow-hard-sm);
+      transform: rotate(-1deg);
+      margin-bottom: 14px;
+    }
+
+    /* Mode Select / Landing */
+    .hero-banner {
+      background: var(--accent-yellow);
+      border: var(--border-thick);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-hard);
+      padding: 24px 22px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero-title {
+      margin: 0 0 6px;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      max-width: 640px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .mode-card {
+      background: var(--bg-surface);
+      border: var(--border-thick);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-hard);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mode-card h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .mode-card p {
+      margin: 0;
+      color: var(--text-muted);
+      font-weight: 500;
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border: 2px solid var(--ink-black);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      background: var(--bg-page);
+      width: fit-content;
+    }
+    .badge-yellow { background: var(--accent-yellow); }
+    .badge-coral { background: var(--accent-coral); color: #FFFFFF; }
+    .badge-mint { background: var(--accent-mint); }
+    .badge-cobalt { background: var(--accent-cobalt); color: #FFFFFF; }
+    .badge-purple { background: var(--accent-purple); color: #FFFFFF; }
+
+    /* Form Controls */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      font-weight: 900;
+      font-size: 0.92rem;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 700;
+      border: var(--border-thick);
+      border-radius: 10px;
+      background: #FFFFFF;
+      color: var(--ink-black);
+    }
+
+    .avatar-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .avatar-opt {
+      width: 46px;
+      height: 46px;
+      font-size: 1.45rem;
+      border: var(--border-thick);
+      border-radius: 10px;
+      background: #FFFFFF;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 2px 2px 0 var(--ink-black);
+    }
+
+    .avatar-opt.selected {
+      background: var(--accent-yellow);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--ink-black);
+    }
+
+    /* Lobby Layout */
+    .lobby-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .lobby-grid { grid-template-columns: 1fr; }
+    }
+
+    .player-chips {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .player-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: var(--border-thick);
+      border-radius: 12px;
+      background: var(--bg-page);
+      box-shadow: var(--shadow-hard-sm);
+      font-weight: 900;
+    }
+
+    /* Game Stage Layout (Big Screen + Mobile Adaptive) */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .stage-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Giant 99 Pressure Gauge Panel */
+    .gauge-panel {
+      background: var(--bg-surface);
+      border: var(--border-thick);
+      border-radius: 20px;
+      box-shadow: var(--shadow-hard);
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: background-color 0.25s ease;
+    }
+
+    .gauge-panel.level-warm { background: #FFFBE0; }
+    .gauge-panel.level-hot { background: #FFF0D9; }
+    .gauge-panel.level-danger { background: #FFE2E2; animation: shakeMild 0.5s infinite; }
+    .gauge-panel.level-critical {
+      background: #FFD0D0;
+      animation: shakeHard 0.22s infinite;
+      border-color: #B91C1C;
+    }
+
+    @keyframes shakeMild {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-2px, 1px); }
+      75% { transform: translate(2px, -1px); }
+    }
+
+    @keyframes shakeHard {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      20% { transform: translate(-4px, 2px) rotate(-0.6deg); }
+      40% { transform: translate(4px, -2px) rotate(0.6deg); }
+      60% { transform: translate(-3px, -2px) rotate(-0.4deg); }
+      80% { transform: translate(3px, 2px) rotate(0.4deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gauge-panel.level-danger, .gauge-panel.level-critical, .pulse-btn {
+        animation: none !important;
+      }
+    }
+
+    .gauge-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .gauge-svg-wrap {
+      position: relative;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    .gauge-number {
+      font-size: clamp(4.2rem, 11vw, 6.4rem);
+      font-weight: 900;
+      line-height: 0.95;
+      color: var(--ink-black);
+      text-shadow: 4px 4px 0 var(--accent-yellow);
+      margin-top: -22px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .gauge-panel.level-danger .gauge-number,
+    .gauge-panel.level-critical .gauge-number {
+      color: #DC2626;
+      text-shadow: 4px 4px 0 #111111;
+    }
+
+    .thermo-bar-wrap {
+      margin: 14px auto 10px;
+      max-width: 440px;
+      height: 22px;
+      border: var(--border-thick);
+      border-radius: 999px;
+      background: #F3F4F6;
+      overflow: hidden;
+      box-shadow: var(--shadow-hard-sm);
+    }
+
+    .thermo-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-mint);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .last-play-banner {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border: var(--border-thick);
+      border-radius: 14px;
+      background: var(--bg-page);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-weight: 900;
+      font-size: 1.05rem;
+    }
+
+    .mini-card-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border: 2.5px solid var(--ink-black);
+      border-radius: 8px;
+      background: #FFFFFF;
+      box-shadow: 2px 2px 0 var(--ink-black);
+      font-size: 1.15rem;
+    }
+    .mini-card-pill.red { color: #DC2626; }
+
+    /* Turn Timer Strip */
+    .turn-strip {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border: var(--border-thick);
+      border-radius: 12px;
+      background: var(--accent-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-weight: 900;
+    }
+
+    /* Player Circle / Roster */
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .roster-card {
+      background: var(--bg-surface);
+      border: var(--border-thick);
+      border-radius: 14px;
+      box-shadow: var(--shadow-hard-sm);
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+    }
+
+    .roster-card.active-turn {
+      background: var(--accent-yellow);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-hard);
+    }
+
+    .roster-card.eliminated {
+      opacity: 0.45;
+      background: #E5E7EB;
+      text-decoration: line-through;
+    }
+
+    .roster-card.needs-draw {
+      border-color: var(--accent-coral);
+      box-shadow: 4px 4px 0 var(--accent-coral);
+    }
+
+    .roster-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: 900;
+    }
+
+    .roster-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Player Hand Dock */
+    .hand-dock {
+      margin-top: 18px;
+      background: var(--bg-surface);
+      border: var(--border-thick);
+      border-radius: 20px;
+      box-shadow: var(--shadow-hard);
+      padding: 18px;
+    }
+
+    .hand-cards {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .play-card {
+      width: 116px;
+      min-height: 162px;
+      background: #FFFFFF;
+      border: 3.5px solid var(--ink-black);
+      border-radius: 16px;
+      box-shadow: var(--shadow-hard);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      position: relative;
+      user-select: none;
+    }
+
+    .play-card:hover:not(:disabled) {
+      transform: translateY(-8px) rotate(-1.5deg);
+      box-shadow: 7px 10px 0 var(--ink-black);
+    }
+
+    .play-card:active:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 3px 3px 0 var(--ink-black);
+    }
+
+    .play-card:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .play-card.red-suit { color: #DC2626; }
+    .play-card.special-card { background: #FFF9C4; }
+    .play-card.will-bust {
+      background: #FEE2E2;
+      border-style: dashed;
+      border-color: #DC2626;
+    }
+
+    .card-corner {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 1.05rem;
+    }
+
+    .card-center {
+      font-size: 2.3rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .card-effect-tag {
+      width: 100%;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 3px 6px;
+      border-radius: 6px;
+      border: 2px solid var(--ink-black);
+      background: #FFFFFF;
+      color: var(--ink-black);
+    }
+    .play-card.special-card .card-effect-tag { background: var(--accent-yellow); }
+    .play-card.will-bust .card-effect-tag { background: var(--accent-coral); color: #FFFFFF; }
+
+    /* Manual Draw Urgent CTA */
+    .draw-urgent-box {
+      margin-bottom: 14px;
+      padding: 14px;
+      border: var(--border-thick);
+      border-radius: 14px;
+      background: var(--accent-coral);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-hard);
+    }
+
+    .pulse-btn {
+      animation: pulsePop 0.7s infinite alternate;
+    }
+    @keyframes pulsePop {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
+    /* Toast Notification */
+    .toast-stack {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: var(--z-modal);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(92vw, 480px);
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--ink-black);
+      color: var(--accent-yellow);
+      border: 3px solid var(--accent-yellow);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 900;
+      text-align: center;
+      box-shadow: var(--shadow-hard);
+      pointer-events: auto;
+    }
+    .toast.danger { background: var(--accent-coral); color: #FFFFFF; border-color: var(--ink-black); }
+    .toast.mint { background: var(--accent-mint); color: var(--ink-black); border-color: var(--ink-black); }
+
+    /* Action Overlay (Q/J Choice & Pass-and-Play Privacy Curtain) */
+    .action-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-action);
+      background: rgba(17, 17, 17, 0.78);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+
+    .action-modal {
+      width: min(94vw, 460px);
+      background: var(--bg-surface);
+      border: 4px solid var(--ink-black);
+      border-radius: 20px;
+      box-shadow: 8px 8px 0 var(--ink-black);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .choice-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    /* Native <dialog> Modals */
+    dialog.comic-dialog {
+      z-index: var(--z-modal);
+      width: min(94vw, 600px);
+      max-height: 88vh;
+      padding: 0;
+      border: 4px solid var(--ink-black);
+      border-radius: 20px;
+      box-shadow: 8px 8px 0 var(--ink-black);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      overflow: hidden;
+    }
+
+    dialog.comic-dialog::backdrop {
+      background: rgba(17, 17, 17, 0.72);
+    }
+
+    .dialog-head {
+      background: var(--accent-yellow);
+      border-bottom: var(--border-thick);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dialog-head h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    .dialog-body {
+      padding: 18px;
+      overflow-y: auto;
+      max-height: calc(88vh - 70px);
+    }
+
+    /* Bust Reveal & Game Over Podium */
+    .bust-card {
+      background: var(--accent-coral);
+      color: #FFFFFF;
+      border: 4px solid var(--ink-black);
+      border-radius: 20px;
+      box-shadow: 8px 8px 0 var(--ink-black);
+      padding: 28px 20px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .podium-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .podium-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border: var(--border-thick);
+      border-radius: 14px;
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-hard-sm);
+      font-weight: 900;
+    }
+
+    .podium-row.rank-1 { background: var(--accent-yellow); }
+
+    .log-box {
+      margin-top: 14px;
+      max-height: 180px;
+      overflow-y: auto;
+      border: var(--border-thick);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: var(--bg-page);
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border: var(--border-thick);
+      border-radius: 14px;
+      background: #FFFFFF;
+    }
+
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .rule-pill {
+      border: 2.5px solid var(--ink-black);
+      border-radius: 12px;
+      padding: 10px;
+      background: var(--bg-page);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .drop-zone {
+      border: 3px dashed var(--ink-black);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      background: var(--bg-page);
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .drop-zone.dragover { background: var(--accent-yellow); }
+
+    @media (max-width: 640px) {
+      .navbar { padding: 8px 10px; }
+      .brand { font-size: 1.05rem; }
+      .btn { padding: 7px 10px; font-size: 0.84rem; min-height: 44px; }
+      .play-card { width: 96px; min-height: 140px; padding: 8px; }
+      .card-center { font-size: 1.85rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="brand">
+      <span class="brand-sticker">💥 爆煲九十九</span>
+      <span id="nav-room-pill" class="room-pill hidden">
+        <span id="nav-conn-dot" class="conn-dot"></span>
+        <span id="nav-room-text">房號 ----</span>
+      </span>
+    </div>
+    <nav class="nav-actions" aria-label="遊戲功能列">
+      <button id="btn-qr" class="btn btn-sm" type="button">📱 QR Code</button>
+      <button id="btn-rules" class="btn btn-sm" type="button">📖 規則</button>
+      <button id="btn-settings" class="btn btn-sm" type="button">⚙️ 設定/題庫</button>
+      <button id="btn-host" class="btn btn-sm btn-dark" type="button">🛠️ 主持後台</button>
+      
+      <button id="btn-restart" class="btn btn-sm btn-coral" type="button">🔄 重開</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: MODE SELECT -->
+    <section id="view-home">
+      <div class="hero-banner">
+        <div>
+          <h1 class="hero-title">💥 爆煲九十九 BUST 99</h1>
+          <p class="hero-sub">3–12 人跨團契通用破冰卡牌大戰！起手 3 張牌輪流疊加，用 K/Q/J/6/5 陰爆下家——記住出完牌要「手動補牌」，唔記得就少張手牌！</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="badge badge-coral">🔥 超過 99 即爆煲</span>
+          <span class="badge badge-cobalt">📱 支援手機掃碼對戰</span>
+          <span class="badge badge-mint">🤖 支援單機 AI 試玩</span>
+        </div>
+      </div>
+
+      <div class="mode-grid">
+        <article class="mode-card">
+          <span class="badge badge-cobalt">Mode C・大螢幕主持</span>
+          <h2>📡 開多人房間（QR 掃碼）</h2>
+          <p>大螢幕投影 99 爆煲壓力計，團友用手機掃 QR Code 入房拎自己 3 張手牌，即時同步對戰！人數未夠仲可以加 AI 補位。</p>
+          <button id="btn-create-online" class="btn btn-lg btn-cobalt" type="button">📡 開設大螢幕房間</button>
+        </article>
+
+        <article class="mode-card">
+          <span class="badge badge-yellow">Mode C・手機玩家</span>
+          <h2>📱 加入多人房間</h2>
+          <p>輸入大螢幕顯示嘅 4 位房號同你嘅暱稱，即刻入房拎手牌，準備好隨時撳「抽牌」保命！</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <input id="join-room-input" class="input" type="text" maxlength="6" placeholder="房號 (例: A7K2)" autocomplete="off">
+            <input id="join-name-input" class="input" type="text" maxlength="16" placeholder="你嘅暱稱" autocomplete="off">
+          </div>
+          <div class="avatar-picker" id="join-avatar-picker" aria-label="選擇頭像"></div>
+          <button id="btn-join-online" class="btn btn-lg btn-yellow" type="button">📱 入房拎手牌</button>
+        </article>
+
+        <article class="mode-card">
+          <span class="badge badge-mint">離線 / 單機試玩</span>
+          <h2>🎮 單機試玩 / 輪流傳機</h2>
+          <p>未連網或者想一個人試玩手感？揀「AI 補位」即刻開打，或者揀「輪流傳機」同一部機遮牌輪流玩！</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button id="btn-start-local-ai" class="btn btn-mint" type="button">🤖 AI 補位試玩</button>
+            <button id="btn-start-local-pass" class="btn btn-purple" type="button">🔄 輪流傳機</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 2: LOBBY (Online Host / Online Player Waiting / Local Setup) -->
+    <section id="view-lobby" class="hidden">
+      <div class="lobby-grid">
+        <div class="card-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <span class="sticker-title" id="lobby-title">🚪 房間大廳</span>
+            <span class="badge badge-yellow tabular" id="lobby-count-badge">0 / 12 人</span>
+          </div>
+
+          <div id="lobby-online-info" class="hidden" style="margin-bottom:14px;padding:12px;border:3px solid #111;border-radius:12px;background:#FFF9C4;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+            <div>
+              <div style="font-size:0.85rem;font-weight:700;">手機掃描右上角 QR Code 或輸入房號：</div>
+              <div id="lobby-room-code" class="tabular" style="font-size:2rem;font-weight:900;letter-spacing:0.12em;">----</div>
+            </div>
+            <button id="btn-lobby-show-qr" class="btn btn-cobalt" type="button">📱 放大 QR Code</button>
+          </div>
+
+          <div id="lobby-local-setup" class="hidden" style="margin-bottom:14px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <input id="local-add-name" class="input" style="flex:1;min-width:150px;" type="text" maxlength="16" placeholder="輸入玩家名稱（例：阿傑）">
+              <button id="btn-local-add-human" class="btn btn-yellow" type="button">➕ 加真人</button>
+              <button id="btn-local-add-bot" class="btn btn-mint" type="button">🤖 加 AI</button>
+            </div>
+          </div>
+
+          <div id="lobby-players" class="player-chips"></div>
+
+          <div id="lobby-host-controls" style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;">
+            <button id="btn-lobby-start" class="btn btn-lg btn-coral" type="button">🚀 開遊戲（至少 3 人）</button>
+            <button id="btn-lobby-add-bot" class="btn btn-mint" type="button">🤖 加 AI 補位</button>
+            <button id="btn-lobby-remove-bot" class="btn" type="button">➖ 減 AI</button>
+          </div>
+          <p id="lobby-wait-msg" class="hidden" style="margin-top:14px;font-weight:900;color:var(--accent-cobalt);">⏳ 你已成功入房！請等待主持喺大螢幕按「開遊戲」…</p>
+        </div>
+
+        <div class="card-box">
+          <span class="sticker-title">⚙️ 當前規則設定</span>
+          <div id="lobby-settings-summary" style="display:flex;flex-direction:column;gap:10px;font-weight:700;"></div>
+          <button id="btn-lobby-open-settings" class="btn btn-yellow" style="margin-top:14px;width:100%;" type="button">⚙️ 修改補牌模式 / 命數 / 計時</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ACTIVE GAME STAGE -->
+    <section id="view-game" class="hidden">
+      <!-- BUST REVEAL BANNER -->
+      <div id="bust-banner" class="bust-card hidden">
+        <div style="font-size:3.2rem;line-height:1;">💥 BOOM！爆煲啦！</div>
+        <h2 id="bust-title" style="margin:10px 0 6px;font-size:1.8rem;font-weight:900;"></h2>
+        <p id="bust-detail" style="margin:0 0 16px;font-size:1.05rem;font-weight:700;"></p>
+        <button id="btn-next-round" class="btn btn-lg btn-yellow" type="button">🃏 開始下一回合</button>
+      </div>
+
+      <div class="stage-grid">
+        <!-- Left: Giant 99 Pressure Gauge -->
+        <div id="gauge-panel" class="gauge-panel">
+          <div class="gauge-top-bar">
+            <span id="stage-round-badge" class="badge badge-yellow tabular">第 1 回合</span>
+            <span id="stage-mode-badge" class="badge badge-coral">手動補牌（陰人版）</span>
+            <span id="stage-dir-badge" class="badge badge-cobalt">↻ 順時針</span>
+            <span id="stage-deck-badge" class="badge tabular">牌庫 92</span>
+          </div>
+
+          <div class="gauge-svg-wrap" aria-label="99 爆煲壓力計">
+            <svg viewBox="0 0 320 185" width="100%" role="img" aria-label="總分壓力錶">
+              <!-- Track segments -->
+              <path d="M 30 165 A 130 130 0 0 1 290 165" fill="none" stroke="#E5E7EB" stroke-width="26" stroke-linecap="round"></path>
+              <path id="gauge-arc-fill" d="M 30 165 A 130 130 0 0 1 290 165" fill="none" stroke="#22C55E" stroke-width="26" stroke-linecap="round" stroke-dasharray="408.4" stroke-dashoffset="408.4"></path>
+              <path d="M 30 165 A 130 130 0 0 1 290 165" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round"></path>
+              <!-- Ticks -->
+              <text x="18" y="182" font-size="13" font-weight="900" fill="#111">0</text>
+              <text x="150" y="24" font-size="13" font-weight="900" fill="#111">50</text>
+              <text x="278" y="182" font-size="13" font-weight="900" fill="#DC2626">99!</text>
+              <!-- Needle -->
+              <g id="gauge-needle" transform="rotate(-90 160 165)">
+                <polygon points="154,165 166,165 160,46" fill="#111111"></polygon>
+                <circle cx="160" cy="165" r="12" fill="#FFE500" stroke="#111111" stroke-width="3"></circle>
+              </g>
+            </svg>
+            <div id="gauge-number" class="gauge-number tabular">0</div>
+            <div id="gauge-status-text" style="font-weight:900;font-size:1rem;margin-top:4px;">🟢 安全熱身區</div>
+          </div>
+
+          <!-- Thermometer Bar -->
+          <div class="thermo-bar-wrap" aria-hidden="true">
+            <div id="thermo-bar-fill" class="thermo-bar-fill"></div>
+          </div>
+
+          <div id="last-play-banner" class="last-play-banner">
+            <span>等待出牌…</span>
+          </div>
+
+          <div class="turn-strip">
+            <span id="turn-player-label">輪到：—</span>
+            <span id="turn-timer-label" class="tabular">⏱️ --s</span>
+          </div>
+        </div>
+
+        <!-- Right: Players Circle & Event Feed -->
+        <div class="card-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
+            <span class="sticker-title" style="margin-bottom:0;">👥 玩家狀態</span>
+            <button id="btn-sound-toggle" class="btn btn-sm" type="button">🔊 音效：開</button>
+          </div>
+          <div id="roster-grid" class="roster-grid"></div>
+          <div id="event-log" class="log-box" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- Player Hand Dock (Shown for Mobile Players & Local Human Turns) -->
+      <section id="hand-dock" class="hand-dock hidden">
+        <div id="draw-urgent-box" class="draw-urgent-box hidden">
+          <div>
+            <div style="font-size:1.15rem;font-weight:900;">⚠️ 你出完牌未補牌！</div>
+            <div style="font-size:0.88rem;font-weight:700;">必須喺下家出牌前按「抽牌」，過時唔補就永久少 1 張手牌！</div>
+          </div>
+          <button id="btn-draw-card" class="btn btn-lg btn-yellow pulse-btn" type="button">🃏 快啲抽牌補手牌！</button>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div style="font-weight:900;font-size:1.15rem;" id="hand-owner-label">🎴 你嘅手牌</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btn-pass-handover" class="btn btn-cobalt hidden" type="button">➡️ 直接交機俾下家</button>
+            <button id="btn-surrender-bust" class="btn btn-coral hidden" type="button">💥 無牌可救・認輸爆煲</button>
+          </div>
+        </div>
+
+        <div id="hand-cards" class="hand-cards"></div>
+      </section>
+    </section>
+
+    <!-- VIEW 4: GAME OVER PODIUM -->
+    <section id="view-gameover" class="hidden">
+      <div class="card-box" style="text-align:center;">
+        <div style="font-size:3.5rem;">🏆</div>
+        <h2 id="gameover-winner-title" style="margin:8px 0;font-size:2rem;font-weight:900;">冠軍誕生！</h2>
+        <p style="margin:0 0 18px;font-weight:700;color:var(--text-muted);">全場生還戰績排行榜</p>
+        <div id="podium-list" class="podium-list"></div>
+        <div style="margin-top:20px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+          <button id="btn-play-again" class="btn btn-lg btn-yellow" type="button">🔁 再開一局</button>
+          <button id="btn-back-home" class="btn btn-lg" type="button">🏠 返回主頁</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Q/J CHOICE OVERLAY (Z-300: Dismissed BEFORE animating score) -->
+  <div id="choice-overlay" class="action-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="choice-title">
+    <div class="action-modal">
+      <h3 id="choice-title" style="margin:0 0 8px;font-size:1.5rem;font-weight:900;">選擇功能牌效果</h3>
+      <p id="choice-desc" style="margin:0;font-weight:700;color:var(--text-muted);"></p>
+      <div class="choice-btns">
+        <button id="btn-choice-plus" class="btn btn-lg btn-coral" type="button">+20</button>
+        <button id="btn-choice-minus" class="btn btn-lg btn-mint" type="button">-20</button>
+      </div>
+      <button id="btn-choice-cancel" class="btn btn-sm" style="margin-top:14px;" type="button">取消</button>
+    </div>
+  </div>
+
+  <!-- PASS-AND-PLAY PRIVACY CURTAIN (Z-300) -->
+  <div id="privacy-overlay" class="action-overlay hidden" role="dialog" aria-modal="true">
+    <div class="action-modal">
+      <div style="font-size:3rem;">🙈</div>
+      <h3 id="privacy-title" style="margin:8px 0;font-size:1.5rem;font-weight:900;">請將手機交俾下位玩家</h3>
+      <p id="privacy-sub" style="margin:0 0 18px;font-weight:700;color:var(--text-muted);">其他人切勿偷睇手牌！</p>
+      <button id="btn-privacy-reveal" class="btn btn-lg btn-yellow" type="button">👀 我係本人・睇手牌</button>
+    </div>
+  </div>
+
+  <!-- TOAST STACK -->
+  <div id="toast-stack" class="toast-stack" aria-live="assertive"></div>
+
+  <!-- DIALOG 1: QR CODE -->
+  <dialog id="dialog-qr" class="comic-dialog">
+    <div class="dialog-head">
+      <h3>📱 手機掃 QR Code 加入</h3>
+      <button class="btn btn-sm" type="button" data-close-dialog="dialog-qr">✕ 關閉</button>
+    </div>
+    <div class="dialog-body">
+      <div class="qr-box">
+        <div id="qr-container"></div>
+        <div style="font-weight:900;font-size:1.25rem;" id="qr-room-label">房號：未開房</div>
+        <div id="qr-url-text" style="font-size:0.85rem;word-break:break-all;color:var(--text-muted);text-align:center;"></div>
+        <button id="btn-copy-url" class="btn btn-cobalt" type="button">📋 複製加入連結</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- DIALOG 2: RULES -->
+  <dialog id="dialog-rules" class="comic-dialog">
+    <div class="dialog-head">
+      <h3>📖 《爆煲九十九》玩法規則</h3>
+      <button class="btn btn-sm" type="button" data-close-dialog="dialog-rules">✕ 關閉</button>
+    </div>
+    <div class="dialog-body">
+      <p style="margin-top:0;font-weight:700;">每位玩家起手 <strong>3 張牌</strong>，系統先翻 1 張數字牌做起始總分。大家圍圈輪流出牌疊加總分，邊個令總分<strong>超過 99</strong>、<strong>手牌歸零</strong>或者<strong>思考超時</strong>即刻爆煲！</p>
+      <div class="rule-grid">
+        <div class="rule-pill"><strong>👑 K</strong><br>總分即時變 <strong>99</strong>（或維持 99）</div>
+        <div class="rule-pill"><strong>👸 Q</strong><br>自由揀 <strong>+20</strong> 或 <strong>-20</strong></div>
+        <div class="rule-pill"><strong>🃏 J</strong><br>自由揀 <strong>+10</strong> 或 <strong>-10</strong></div>
+        <div class="rule-pill"><strong>🔄 6</strong><br><strong>反轉</strong>出牌方向（總分不變）</div>
+        <div class="rule-pill"><strong>⏭️ 5</strong><br><strong>跳過</strong>下家（總分不變）</div>
+        <div class="rule-pill"><strong>🔢 A–4, 7–10</strong><br>按牌面數字累加（A = +1）</div>
+      </div>
+      <div style="padding:12px;border:3px solid #111;border-radius:12px;background:#FFF9C4;font-weight:700;">
+        😈 <strong>原版精華「經典手動補牌（陰人版）」</strong>：出牌後必須喺<strong>下家出牌前</strong>按「抽牌」補返 1 張牌！過時唔補手牌會由 3 張變 2 張、1 張甚至 0 張，一輪到你冇牌出即場爆煲！
+      </div>
+    </div>
+  </dialog>
+
+  <!-- DIALOG 3: SETTINGS / CONFIG -->
+  <dialog id="dialog-settings" class="comic-dialog">
+    <div class="dialog-head">
+      <h3>⚙️ 設定 / 規則配置</h3>
+      <button class="btn btn-sm" type="button" data-close-dialog="dialog-settings">✕ 關閉</button>
+    </div>
+    <div class="dialog-body">
+      <div class="field">
+        <label for="set-draw-mode">補牌模式（原版精華開關）</label>
+        <select id="set-draw-mode" class="select">
+          <option value="manual">😈 經典手動補牌（陰人版 — 下家出牌前要撳抽牌）</option>
+          <option value="auto">😇 自動補牌（新手友善版 — 出完自動補 1 張）</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="set-game-mode">勝負賽制</label>
+        <select id="set-game-mode" class="select">
+          <option value="lives">❤️ 3 條命計分制（爆煲扣 1 命，其餘生還者 +10 分）</option>
+          <option value="elimination">💀 單局淘汰制（爆一次即出局，最後生還者勝）</option>
+        </select>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="field">
+          <label for="set-lives">初始生命值（計分制）</label>
+          <select id="set-lives" class="select">
+            <option value="2">2 條命</option>
+            <option value="3" selected="">3 條命（預設）</option>
+            <option value="4">4 條命</option>
+            <option value="5">5 條命</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="set-timeout">每回合出牌限時</label>
+          <select id="set-timeout" class="select">
+            <option value="0">不限時</option>
+            <option value="10">10 秒（極速）</option>
+            <option value="15">15 秒（刺激）</option>
+            <option value="20" selected="">20 秒（預設）</option>
+            <option value="30">30 秒（輕鬆）</option>
+            <option value="45">45 秒</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="btn-save-settings" class="btn btn-lg btn-yellow" style="width:100%;" type="button">💾 套用設定</button>
+
+      <div id="config-drop-zone" class="drop-zone">
+        📂 拖放或按 Ctrl/Cmd+V 貼上 JSON 設定檔快速匯入
+        <div style="margin-top:8px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+          <button id="btn-export-config" class="btn btn-sm" type="button">⬇️ 匯出設定 JSON</button>
+          <button id="btn-import-config-prompt" class="btn btn-sm" type="button">📋 貼上 JSON 匯入</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- DIALOG 4: HOST OVERRIDE PANEL -->
+  <dialog id="dialog-host" class="comic-dialog">
+    <div class="dialog-head" style="background:#111111;color:#FFE500;">
+      <h3>🛠️ 主持後台控制</h3>
+      <button class="btn btn-sm" type="button" data-close-dialog="dialog-host">✕ 關閉</button>
+    </div>
+    <div class="dialog-body">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+        <button id="host-btn-pause" class="btn btn-yellow" type="button">⏸️ 暫停/繼續計時 (Space)</button>
+        <button id="host-btn-skip" class="btn btn-cobalt" type="button">⏭️ 強制跳過當前玩家</button>
+        <button id="host-btn-end" class="btn btn-coral" type="button">🏁 提早結算排行榜</button>
+        <button id="host-btn-reset-lobby" class="btn" type="button">🚪 返回大廳重設</button>
+      </div>
+      <div style="font-weight:900;margin-bottom:8px;">個別玩家微調（生命值 / 分數 / 移除）：</div>
+      <div id="host-player-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </dialog>
+
+  <script>
+    // =========================================================================
+    // 0. CAPTURE CLEAN HTML SNAPSHOT BEFORE init() MUTATES ANY DOM
+    // =========================================================================
+    const INITIAL_HTML_SNAPSHOT = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+    // =========================================================================
+    // 1. CONFIG-FIRST MINI-GDD CONTRACT
+    // =========================================================================
+    const GAME_CONFIG = {
+      SLUG: 'bust-99',
+      TITLE: '爆煲九十九',
+      MAX_TOTAL: 99,
+      MIN_TOTAL: 0,
+      MIN_PLAYERS: 3,
+      MAX_PLAYERS: 12,
+      HAND_SIZE: 3,
+      DECK_COUNT: 2,
+      DEFAULT_TURN_TIMEOUT_SEC: 20,
+      DEFAULT_DRAW_MODE: 'manual', // 'manual' | 'auto'
+      DEFAULT_GAME_MODE: 'lives',  // 'lives' | 'elimination'
+      STARTING_LIVES: 3,
+      POINTS_PER_SURVIVE_ROUND: 10,
+      POINTS_PER_CARD_PLAYED: 1,
+      AI_THINK_MS: 1050,
+      AI_DRAW_DELAY_MS: 650,
+      AI_DRAW_FORGET_RATE: 0.14,
+      HEARTBEAT_PING_MS: 20000,
+      PRESSURE_THRESHOLDS: { WARM: 60, HOT: 80, DANGER: 90, CRITICAL: 95 },
+      AVATARS: ['😎', '🤠', '🦊', '🐼', '🦁', '🐸', '🐙', '🦖', '🦄', '🐝', '🔥', '⚡'],
+    };
+
+    // =========================================================================
+    // 2. SAFE STORAGE & WAKE LOCK UTILITIES
+    // =========================================================================
+    const safeStorage = (() => {
+      const mem = new Map();
+      return {
+        get(key, fallback = null) {
+          try {
+            const v = window.localStorage.getItem(key);
+            return v !== null ? v : (mem.has(key) ? mem.get(key) : fallback);
+          } catch (_) {
+            return mem.has(key) ? mem.get(key) : fallback;
+          }
+        },
+        set(key, val) {
+          mem.set(key, String(val));
+          try { window.localStorage.setItem(key, String(val)); } catch (_) {}
+        },
+        remove(key) {
+          mem.delete(key);
+          try { window.localStorage.removeItem(key); } catch (_) {}
+        }
+      };
+    })();
+
+    let wakeLockSentinel = null;
+    async function requestWakeLock() {
+      if (!('wakeLock' in navigator)) return;
+      try {
+        if (!wakeLockSentinel || wakeLockSentinel.released) {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+        }
+      } catch (_) {
+        // Silent graceful degradation on unsupported/low-battery devices
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && app.state && app.state.phase === 'PLAYING') {
+        requestWakeLock();
+      }
+    });
+
+    // =========================================================================
+    // 3. WEB AUDIO API SYNTHESIZED SFX ENGINE (ZERO EXTERNAL MP3)
+    // =========================================================================
+    const SFX = (() => {
+      let ctx = null;
+      let muted = safeStorage.get('bust99_muted', '0') === '1';
+
+      function ensureCtx() {
+        if (muted) return null;
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          ctx = new AC();
+        }
+        if (ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function tone(freq, dur, type = 'triangle', gainVal = 0.16, delay = 0) {
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(gainVal, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      }
+
+      return {
+        isMuted: () => muted,
+        toggleMute() {
+          muted = !muted;
+          safeStorage.set('bust99_muted', muted ? '1' : '0');
+          return muted;
+        },
+        playCard(actionType) {
+          if (actionType === 'SET_99') {
+            tone(220, 0.18, 'sawtooth', 0.18, 0);
+            tone(440, 0.25, 'sawtooth', 0.18, 0.09);
+            tone(880, 0.32, 'square', 0.15, 0.18);
+          } else if (actionType === 'REVERSE') {
+            tone(580, 0.1, 'triangle', 0.16, 0);
+            tone(340, 0.12, 'triangle', 0.16, 0.08);
+            tone(620, 0.14, 'triangle', 0.16, 0.16);
+          } else if (actionType === 'SKIP') {
+            tone(420, 0.09, 'square', 0.13, 0);
+            tone(760, 0.15, 'square', 0.13, 0.08);
+          } else if (actionType === 'SUB_20' || actionType === 'SUB_10') {
+            tone(520, 0.12, 'sine', 0.16, 0);
+            tone(360, 0.18, 'sine', 0.16, 0.09);
+          } else {
+            tone(320, 0.08, 'triangle', 0.16, 0);
+            tone(540, 0.11, 'triangle', 0.14, 0.05);
+          }
+        },
+        drawCard() {
+          tone(640, 0.08, 'sine', 0.14, 0);
+          tone(880, 0.12, 'sine', 0.14, 0.06);
+        },
+        missedDraw() {
+          tone(330, 0.18, 'sawtooth', 0.14, 0);
+          tone(270, 0.2, 'sawtooth', 0.14, 0.16);
+          tone(210, 0.3, 'sawtooth', 0.14, 0.34);
+        },
+        bust() {
+          tone(140, 0.45, 'sawtooth', 0.24, 0);
+          tone(95, 0.55, 'square', 0.22, 0.08);
+          tone(65, 0.65, 'sawtooth', 0.22, 0.18);
+        },
+        heartbeat() {
+          tone(72, 0.12, 'sine', 0.22, 0);
+          tone(60, 0.14, 'sine', 0.16, 0.14);
+        },
+        victory() {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            tone(f, 0.22, 'triangle', 0.16, i * 0.1);
+          });
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 4. SHARED CARD RULES & LOCAL ENGINE (MIRRORS WORKER.JS EXACTLY)
+    // =========================================================================
+    const SUITS = ['♠', '♥', '♦', '♣'];
+    const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+    const NUMBER_RANKS = new Set(['A', '2', '3', '4', '7', '8', '9', '10']);
+    const SPECIAL_RANKS = new Set(['5', '6', 'J', 'Q', 'K']);
+
+    function getNumberValue(rank) {
+      if (rank === 'A') return 1;
+      const n = Number(rank);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function createDeck(deckCount = GAME_CONFIG.DECK_COUNT) {
+      const deck = [];
+      let seq = 0;
+      for (let d = 0; d < deckCount; d++) {
+        for (const suit of SUITS) {
+          for (const rank of RANKS) {
+            deck.push({
+              id: `lc_${d}_${suit}_${rank}_${seq++}_${Math.floor(Math.random() * 1e6)}`,
+              suit,
+              rank,
+              isSpecial: SPECIAL_RANKS.has(rank),
+            });
+          }
+        }
+      }
+      return shuffle(deck);
+    }
+
+    function evaluateCardEffect(currentTotal, card, choice) {
+      const rank = card.rank;
+      if (rank === 'K') return { ok: true, newTotal: GAME_CONFIG.MAX_TOTAL, deltaLabel: '= 99', actionType: 'SET_99', reverse: false, skip: false };
+      if (rank === 'Q') {
+        if (choice !== '+20' && choice !== '-20') return { ok: false, error: '請選擇 +20 或 -20' };
+        const d = choice === '+20' ? 20 : -20;
+        return { ok: true, newTotal: Math.max(GAME_CONFIG.MIN_TOTAL, currentTotal + d), deltaLabel: choice, actionType: d > 0 ? 'ADD_20' : 'SUB_20', reverse: false, skip: false };
+      }
+      if (rank === 'J') {
+        if (choice !== '+10' && choice !== '-10') return { ok: false, error: '請選擇 +10 或 -10' };
+        const d = choice === '+10' ? 10 : -10;
+        return { ok: true, newTotal: Math.max(GAME_CONFIG.MIN_TOTAL, currentTotal + d), deltaLabel: choice, actionType: d > 0 ? 'ADD_10' : 'SUB_10', reverse: false, skip: false };
+      }
+      if (rank === '6') return { ok: true, newTotal: currentTotal, deltaLabel: '反轉方向', actionType: 'REVERSE', reverse: true, skip: false };
+      if (rank === '5') return { ok: true, newTotal: currentTotal, deltaLabel: '跳過下家', actionType: 'SKIP', reverse: false, skip: true };
+      const val = getNumberValue(rank);
+      return { ok: true, newTotal: currentTotal + val, deltaLabel: `+${val}`, actionType: 'NUMBER', reverse: false, skip: false };
+    }
+
+    function chooseBestBotMove(hand, currentTotal) {
+      if (!hand || hand.length === 0) return null;
+      const candidates = [];
+      for (const card of hand) {
+        if (card.rank === 'Q') {
+          candidates.push({ card, choice: '+20', eff: evaluateCardEffect(currentTotal, card, '+20') });
+          candidates.push({ card, choice: '-20', eff: evaluateCardEffect(currentTotal, card, '-20') });
+        } else if (card.rank === 'J') {
+          candidates.push({ card, choice: '+10', eff: evaluateCardEffect(currentTotal, card, '+10') });
+          candidates.push({ card, choice: '-10', eff: evaluateCardEffect(currentTotal, card, '-10') });
+        } else {
+          candidates.push({ card, choice: null, eff: evaluateCardEffect(currentTotal, card, null) });
+        }
+      }
+      const safe = candidates.filter((c) => c.eff.ok && c.eff.newTotal <= GAME_CONFIG.MAX_TOTAL);
+      if (safe.length === 0) {
+        return { cardId: hand[0].id, choice: hand[0].rank === 'Q' ? '+20' : hand[0].rank === 'J' ? '+10' : null };
+      }
+      safe.sort((a, b) => {
+        const aS = a.card.isSpecial ? 1 : 0;
+        const bS = b.card.isSpecial ? 1 : 0;
+        if (currentTotal < 75 && aS !== bS) return aS - bS;
+        return b.eff.newTotal - a.eff.newTotal;
+      });
+      return { cardId: safe[0].card.id, choice: safe[0].choice };
+    }
+
+    function cardEffectBadge(card) {
+      if (card.rank === 'K') return '= 99';
+      if (card.rank === 'Q') return '+20 / -20';
+      if (card.rank === 'J') return '+10 / -10';
+      if (card.rank === '6') return '🔄 反轉';
+      if (card.rank === '5') return '⏭️ 跳過';
+      return `+${getNumberValue(card.rank)}`;
+    }
+
+    function cardWillBust(card, currentTotal) {
+      if (card.isSpecial) return false;
+      return currentTotal + getNumberValue(card.rank) > GAME_CONFIG.MAX_TOTAL;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    // =========================================================================
+    // 5. APP CONTROLLER (MODE C WEBSOCKET + LOCAL ENGINE)
+    // =========================================================================
+    const timers = {
+      uiTick: null,
+      heartbeat: null,
+      ping: null,
+      botTurn: null,
+      botDraw: null,
+      reconnect: null,
+      clearAll() {
+        clearInterval(this.uiTick); this.uiTick = null;
+        this.clearSessionTimers();
+      },
+      clearSessionTimers() {
+        clearInterval(this.heartbeat); this.heartbeat = null;
+        clearInterval(this.ping); this.ping = null;
+        clearTimeout(this.botTurn); this.botTurn = null;
+        clearTimeout(this.botDraw); this.botDraw = null;
+        clearTimeout(this.reconnect); this.reconnect = null;
+      },
+      clearBotTimers() {
+        clearTimeout(this.botTurn); this.botTurn = null;
+        clearTimeout(this.botDraw); this.botDraw = null;
+      }
+    };
+
+    const app = {
+      mode: 'home', // 'home' | 'online_host' | 'online_player' | 'local_ai' | 'local_pass'
+      roomCode: '',
+      clientId: '',
+      selectedAvatar: '😎',
+      ws: null,
+      wsConnected: false,
+      reconnectAttempts: 0,
+      state: null,
+      myPlayerId: null,
+      myHand: [],
+      isHost: false,
+      localFullPlayers: [], // Full hands stored only in local modes
+      localDrawPile: [],
+      localDiscardPile: [],
+      pendingChoiceCard: null,
+      passPrivacyAckPlayerId: null,
+      passAwaitingHandoverFromId: null,
+      lastRenderedPlaySeq: -1,
+      lastRenderedMissedSeq: -1,
+      lastRenderedPhase: null,
+    };
+
+    function getOrCreateClientId() {
+      let id = safeStorage.get('bust99_client_id');
+      if (!id) {
+        id = 'u_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+        safeStorage.set('bust99_client_id', id);
+      }
+      return id;
+    }
+
+    function generateRoomCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let out = '';
+      for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+
+    function showToast(msg, variant = '') {
+      const stack = document.getElementById('toast-stack');
+      if (!stack) return;
+      const el = document.createElement('div');
+      el.className = 'toast' + (variant ? ` ${variant}` : '');
+      el.textContent = msg;
+      stack.appendChild(el);
+      setTimeout(() => { el.remove(); }, 3200);
+    }
+
+    // -------------------------------------------------------------------------
+    // LOCAL ENGINE IMPLEMENTATION (Single-Device AI / Pass-and-Play)
+    // -------------------------------------------------------------------------
+    function createLocalState(subMode) {
+      const savedSettings = loadSavedSettings();
+      const lives = savedSettings.gameMode === 'lives' ? savedSettings.startingLives : 1;
+      app.localFullPlayers = [];
+      app.localDrawPile = [];
+      app.localDiscardPile = [];
+      app.passPrivacyAckPlayerId = null;
+      app.passAwaitingHandoverFromId = null;
+
+      if (subMode === 'local_ai') {
+        app.localFullPlayers = [
+          { id: 'human_1', name: '你', avatar: app.selectedAvatar || '😎', isBot: false, connected: true, lives, score: 0, eliminated: false, hand: [] },
+          { id: 'bot_1', name: '阿爆AI', avatar: '🤖', isBot: true, connected: true, lives, score: 0, eliminated: false, hand: [] },
+          { id: 'bot_2', name: '九九AI', avatar: '🦊', isBot: true, connected: true, lives, score: 0, eliminated: false, hand: [] },
+          { id: 'bot_3', name: '補牌王AI', avatar: '🦖', isBot: true, connected: true, lives, score: 0, eliminated: false, hand: [] },
+        ];
+        app.myPlayerId = 'human_1';
+      } else {
+        app.localFullPlayers = [
+          { id: 'p_1', name: '玩家 1', avatar: '😎', isBot: false, connected: true, lives, score: 0, eliminated: false, hand: [] },
+          { id: 'p_2', name: '玩家 2', avatar: '🦊', isBot: false, connected: true, lives, score: 0, eliminated: false, hand: [] },
+          { id: 'p_3', name: '玩家 3', avatar: '🐼', isBot: false, connected: true, lives, score: 0, eliminated: false, hand: [] },
+        ];
+        app.myPlayerId = null;
+      }
+
+      app.isHost = true;
+      app.state = {
+        phase: 'LOBBY',
+        roomCode: 'LOCAL',
+        settings: savedSettings,
+        roundNumber: 0,
+        turnSeq: 0,
+        tableTotal: 0,
+        direction: 1,
+        currentPlayerIndex: 0,
+        currentPlayerId: null,
+        pendingDrawPlayerId: null,
+        lastMissedDraw: null,
+        lastPlay: null,
+        lastBust: null,
+        drawPileCount: 0,
+        discardPileCount: 0,
+        turnDeadline: null,
+        paused: false,
+        pausedRemainingMs: null,
+        aliveCount: app.localFullPlayers.length,
+        winnerIds: [],
+        rankings: [],
+        eventLog: [{ id: 'init', text: subMode === 'local_ai' ? '🤖 單機 AI 試玩大廳已就緒！' : '🔄 輪流傳機大廳已就緒！' }],
+        players: [],
+      };
+      syncLocalPublicProjection();
+    }
+
+    function syncLocalPublicProjection() {
+      const st = app.state;
+      st.players = app.localFullPlayers.map((p) => ({
+        id: p.id, name: p.name, avatar: p.avatar, isBot: p.isBot, connected: true,
+        lives: p.lives, score: p.score, eliminated: p.eliminated, handCount: p.hand.length,
+      }));
+      st.aliveCount = app.localFullPlayers.filter((p) => !p.eliminated).length;
+      const cur = app.localFullPlayers[st.currentPlayerIndex] || null;
+      st.currentPlayerId = cur ? cur.id : null;
+      st.drawPileCount = app.localDrawPile.length;
+      st.discardPileCount = app.localDiscardPile.length;
+      st.rankings = app.localFullPlayers.slice().sort((a, b) => {
+        if (a.eliminated !== b.eliminated) return a.eliminated ? 1 : -1;
+        if (b.lives !== a.lives) return b.lives - a.lives;
+        if (b.score !== a.score) return b.score - a.score;
+        return a.name.localeCompare(b.name);
+      }).map((p, i) => ({
+        rank: i + 1, id: p.id, name: p.name, avatar: p.avatar, lives: p.lives, score: p.score, eliminated: p.eliminated,
+      }));
+
+      if (app.mode === 'local_ai') {
+        const me = app.localFullPlayers.find((p) => p.id === 'human_1');
+        app.myPlayerId = me ? me.id : null;
+        app.myHand = me ? me.hand.slice() : [];
+      } else if (app.mode === 'local_pass') {
+        const active = app.passAwaitingHandoverFromId
+          ? app.localFullPlayers.find((p) => p.id === app.passAwaitingHandoverFromId)
+          : cur;
+        app.myPlayerId = active ? active.id : null;
+        app.myHand = active ? active.hand.slice() : [];
+      }
+      persistLocalSnapshot();
+      render();
+    }
+
+    function persistLocalSnapshot() {
+      if (!app.mode.startsWith('local_') || !app.state) return;
+      try {
+        safeStorage.set('bust99_local_settings', JSON.stringify(app.state.settings));
+      } catch (_) {}
+    }
+
+    function localPushLog(text) {
+      app.state.eventLog.push({ id: `${Date.now()}_${app.state.turnSeq}`, text });
+      if (app.state.eventLog.length > 25) app.state.eventLog = app.state.eventLog.slice(-18);
+    }
+
+    function localDrawFromPile() {
+      if (app.localDrawPile.length === 0) {
+        if (app.localDiscardPile.length > 1) {
+          const top = app.localDiscardPile.pop();
+          app.localDrawPile = shuffle(app.localDiscardPile);
+          app.localDiscardPile = [top];
+          localPushLog('♻️ 牌庫已重新洗牌！');
+        } else {
+          app.localDrawPile = createDeck(1);
+          localPushLog('♻️ 補充全新一副啤牌！');
+        }
+      }
+      return app.localDrawPile.pop();
+    }
+
+    function localGetNextAliveIndex(fromIndex, steps = 1) {
+      const n = app.localFullPlayers.length;
+      if (n === 0) return 0;
+      let idx = fromIndex;
+      let moved = 0;
+      let guard = 0;
+      while (moved < steps && guard < n * 4) {
+        idx = (idx + app.state.direction + n) % n;
+        if (!app.localFullPlayers[idx].eliminated) moved += 1;
+        guard += 1;
+      }
+      return idx;
+    }
+
+    function localResetDeadline() {
+      const sec = app.state.settings.turnTimeoutSec;
+      app.state.turnDeadline = (sec > 0 && app.state.phase === 'PLAYING' && !app.state.paused)
+        ? Date.now() + sec * 1000
+        : null;
+    }
+
+    function localStartGame() {
+      if (app.localFullPlayers.length < GAME_CONFIG.MIN_PLAYERS) {
+        showToast(`至少需要 ${GAME_CONFIG.MIN_PLAYERS} 位玩家先可以開局！`, 'danger');
+        return;
+      }
+      const lives = app.state.settings.gameMode === 'lives' ? app.state.settings.startingLives : 1;
+      for (const p of app.localFullPlayers) {
+        p.lives = lives;
+        p.score = 0;
+        p.eliminated = false;
+        p.hand = [];
+      }
+      app.state.roundNumber = 0;
+      app.state.eventLog = [];
+      localStartRound(0);
+    }
+
+    function localStartRound(preferredStartIdx = 0) {
+      timers.clearBotTimers();
+      const alive = app.localFullPlayers.filter((p) => !p.eliminated);
+      if (alive.length <= 1) {
+        localEnterGameOver();
+        return;
+      }
+      app.state.roundNumber += 1;
+      app.state.turnSeq += 1;
+      app.state.phase = 'PLAYING';
+      app.state.direction = 1;
+      app.state.pendingDrawPlayerId = null;
+      app.state.lastMissedDraw = null;
+      app.state.lastBust = null;
+      app.state.paused = false;
+      app.state.pausedRemainingMs = null;
+      app.passPrivacyAckPlayerId = null;
+      app.passAwaitingHandoverFromId = null;
+
+      app.localDrawPile = createDeck(GAME_CONFIG.DECK_COUNT);
+      app.localDiscardPile = [];
+      for (const p of app.localFullPlayers) {
+        p.hand = [];
+        if (!p.eliminated) {
+          for (let k = 0; k < GAME_CONFIG.HAND_SIZE; k++) p.hand.push(localDrawFromPile());
+        }
+      }
+
+      const startIdxCard = app.localDrawPile.findIndex((c) => NUMBER_RANKS.has(c.rank));
+      const [startCard] = app.localDrawPile.splice(startIdxCard >= 0 ? startIdxCard : 0, 1);
+      app.localDiscardPile.push(startCard);
+      app.state.tableTotal = getNumberValue(startCard.rank);
+      app.state.lastPlay = {
+        playerId: null, playerName: '系統翻牌', card: startCard,
+        deltaLabel: `起始 ${app.state.tableTotal}`, newTotal: app.state.tableTotal,
+        actionType: 'START_CARD', seq: app.state.turnSeq,
+      };
+
+      let sIdx = ((preferredStartIdx % app.localFullPlayers.length) + app.localFullPlayers.length) % app.localFullPlayers.length;
+      for (let i = 0; i < app.localFullPlayers.length; i++) {
+        const cand = (sIdx + i) % app.localFullPlayers.length;
+        if (!app.localFullPlayers[cand].eliminated) {
+          app.state.currentPlayerIndex = cand;
+          break;
+        }
+      }
+      localResetDeadline();
+      localPushLog(`🃏 第 ${app.state.roundNumber} 回合開始！起始牌 ${startCard.suit}${startCard.rank}（總分 ${app.state.tableTotal}）`);
+      requestWakeLock();
+      syncLocalPublicProjection();
+      scheduleLocalBotIfNeeded();
+    }
+
+    function localPlayCard(playerId, cardId, choice) {
+      if (app.state.phase !== 'PLAYING' || app.state.paused) return;
+      const cur = app.localFullPlayers[app.state.currentPlayerIndex];
+      if (!cur || cur.id !== playerId) return;
+      const cIdx = cur.hand.findIndex((c) => c.id === cardId);
+      if (cIdx < 0) return;
+      const card = cur.hand[cIdx];
+      const eff = evaluateCardEffect(app.state.tableTotal, card, choice);
+      if (!eff.ok) { showToast(eff.error, 'danger'); return; }
+
+      // Expire previous player's manual draw if missed
+      if (app.state.settings.drawMode === 'manual' && app.state.pendingDrawPlayerId) {
+        const forgot = app.localFullPlayers.find((p) => p.id === app.state.pendingDrawPlayerId);
+        if (forgot && !forgot.eliminated) {
+          app.state.lastMissedDraw = { playerId: forgot.id, playerName: forgot.name, handCount: forgot.hand.length, seq: app.state.turnSeq + 1 };
+          localPushLog(`😱 ${forgot.name} 唔記得補牌！得返 ${forgot.hand.length} 張手牌！`);
+        }
+        app.state.pendingDrawPlayerId = null;
+      } else {
+        app.state.lastMissedDraw = null;
+      }
+
+      cur.hand.splice(cIdx, 1);
+      app.localDiscardPile.push(card);
+      app.state.turnSeq += 1;
+
+      if (eff.newTotal > GAME_CONFIG.MAX_TOTAL) {
+        localResolveBust(cur, 'OVER_99', card, eff.newTotal);
+        return;
+      }
+
+      app.state.tableTotal = eff.newTotal;
+      if (eff.reverse) app.state.direction *= -1;
+      cur.score += GAME_CONFIG.POINTS_PER_CARD_PLAYED;
+      app.state.lastPlay = {
+        playerId: cur.id, playerName: cur.name, card,
+        deltaLabel: eff.deltaLabel, newTotal: eff.newTotal,
+        actionType: eff.actionType, seq: app.state.turnSeq,
+      };
+
+      if (app.state.settings.drawMode === 'auto') {
+        cur.hand.push(localDrawFromPile());
+        app.state.pendingDrawPlayerId = null;
+      } else {
+        app.state.pendingDrawPlayerId = cur.id;
+      }
+
+      localPushLog(`🎴 ${cur.name} 出咗 ${card.suit}${card.rank}（${eff.deltaLabel}）→ 總分 ${app.state.tableTotal}`);
+
+      const step = eff.skip ? 2 : 1;
+      app.state.currentPlayerIndex = localGetNextAliveIndex(app.state.currentPlayerIndex, step);
+      const nextP = app.localFullPlayers[app.state.currentPlayerIndex];
+
+      const canStillDraw = app.state.settings.drawMode === 'manual' && app.state.pendingDrawPlayerId === nextP?.id;
+      if (nextP && nextP.hand.length === 0 && !canStillDraw) {
+        app.state.pendingDrawPlayerId = null;
+        localResolveBust(nextP, 'NO_CARDS', null, app.state.tableTotal);
+        return;
+      }
+
+      if (app.mode === 'local_pass') {
+        if (app.state.settings.drawMode === 'manual') {
+          // Give current player a chance to remember to tap "抽牌" before handing over
+          app.passAwaitingHandoverFromId = cur.id;
+        } else {
+          app.passAwaitingHandoverFromId = null;
+          app.passPrivacyAckPlayerId = null;
+        }
+      }
+
+      localResetDeadline();
+      syncLocalPublicProjection();
+      scheduleLocalBotIfNeeded();
+    }
+
+    function localDrawCard(playerId) {
+      if (app.state.phase !== 'PLAYING' || app.state.settings.drawMode !== 'manual') return;
+      if (app.state.pendingDrawPlayerId !== playerId) {
+        showToast('太遲啦！下家已經出咗牌，或者已經補咗牌！', 'danger');
+        return;
+      }
+      const p = app.localFullPlayers.find((x) => x.id === playerId);
+      if (!p || p.eliminated) return;
+      p.hand.push(localDrawFromPile());
+      app.state.pendingDrawPlayerId = null;
+      SFX.drawCard();
+      localPushLog(`🃏 ${p.name} 及時補返 1 張牌！`);
+      showToast(`🃏 ${p.name} 補牌成功！`, 'mint');
+
+      if (app.mode === 'local_pass' && app.passAwaitingHandoverFromId === playerId) {
+        app.passAwaitingHandoverFromId = null;
+        app.passPrivacyAckPlayerId = null;
+      }
+      syncLocalPublicProjection();
+    }
+
+    function localResolveBust(player, reason, card, attemptedTotal) {
+      timers.clearBotTimers();
+      app.state.turnDeadline = null;
+      app.state.pendingDrawPlayerId = null;
+      app.passAwaitingHandoverFromId = null;
+      player.lives = Math.max(0, player.lives - 1);
+      if (app.state.settings.gameMode === 'elimination' || player.lives <= 0) {
+        player.lives = 0;
+        player.eliminated = true;
+      }
+      if (app.state.settings.gameMode === 'lives') {
+        for (const p of app.localFullPlayers) {
+          if (p.id !== player.id && !p.eliminated) p.score += GAME_CONFIG.POINTS_PER_SURVIVE_ROUND;
+        }
+      }
+      const reasonText =
+        reason === 'OVER_99' ? `總分衝爆至 ${attemptedTotal}` :
+        reason === 'NO_CARDS' ? '唔記得補牌導致手牌歸零' :
+        reason === 'TIMEOUT' ? '思考超時未出牌' : '無安全牌可出，被迫爆煲';
+      app.state.lastBust = {
+        playerId: player.id, playerName: player.name, reason, reasonText, card, attemptedTotal,
+        livesLeft: player.lives, eliminated: player.eliminated,
+      };
+      localPushLog(`💥 ${player.name} 爆煲！（${reasonText}）`);
+      if (app.localFullPlayers.filter((p) => !p.eliminated).length <= 1) {
+        localEnterGameOver();
+      } else {
+        app.state.phase = 'BUST_REVEAL';
+        syncLocalPublicProjection();
+      }
+    }
+
+    function localEnterGameOver() {
+      timers.clearBotTimers();
+      app.state.phase = 'GAME_OVER';
+      app.state.turnDeadline = null;
+      app.state.pendingDrawPlayerId = null;
+      syncLocalPublicProjection();
+      const top = app.state.rankings[0];
+      app.state.winnerIds = top ? [top.id] : [];
+      localPushLog(`🏆 冠軍係 ${top ? top.name : '—'}！`);
+      syncLocalPublicProjection();
+    }
+
+    function scheduleLocalBotIfNeeded() {
+      timers.clearBotTimers();
+      if (!app.state || app.state.phase !== 'PLAYING' || app.state.paused) return;
+
+      // Bot manual draw check
+      if (app.state.settings.drawMode === 'manual' && app.state.pendingDrawPlayerId) {
+        const pendingP = app.localFullPlayers.find((p) => p.id === app.state.pendingDrawPlayerId);
+        if (pendingP && pendingP.isBot && !pendingP.eliminated) {
+          timers.botDraw = setTimeout(() => {
+            if (Math.random() >= GAME_CONFIG.AI_DRAW_FORGET_RATE) {
+              localDrawCard(pendingP.id);
+            }
+          }, GAME_CONFIG.AI_DRAW_DELAY_MS);
+        }
+      }
+
+      // Bot play check
+      const cur = app.localFullPlayers[app.state.currentPlayerIndex];
+      if (cur && cur.isBot && !cur.eliminated) {
+        timers.botTurn = setTimeout(() => {
+          if (!app.state || app.state.phase !== 'PLAYING' || app.state.paused) return;
+          const nowCur = app.localFullPlayers[app.state.currentPlayerIndex];
+          if (!nowCur || nowCur.id !== cur.id) return;
+          const move = chooseBestBotMove(nowCur.hand, app.state.tableTotal);
+          if (!move) {
+            localResolveBust(nowCur, 'NO_CARDS', null, app.state.tableTotal);
+          } else {
+            localPlayCard(nowCur.id, move.cardId, move.choice);
+          }
+        }, GAME_CONFIG.AI_THINK_MS);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // MODE C WEBSOCKET CLIENT
+    // -------------------------------------------------------------------------
+    function connectOnline(role, roomCode, playerName = '') {
+      disconnectWs();
+      app.mode = role === 'host' ? 'online_host' : 'online_player';
+      app.roomCode = roomCode.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+      app.isHost = role === 'host';
+      app.reconnectAttempts = 0;
+
+      // Update URL for easy QR sharing
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set('room', app.roomCode);
+        if (role === 'host') u.searchParams.set('role', 'host');
+        else u.searchParams.delete('role');
+        window.history.replaceState({}, '', u.toString());
+      } catch (_) {}
+
+      if (window.location.protocol === 'file:') {
+        showToast('本機 file:// 無法連線伺服器，請部署到 Cloudflare Worker 或使用「單機試玩」模式！', 'danger');
+        app.mode = 'home';
+        render();
+        return;
+      }
+
+      openWs(role, playerName);
+    }
+
+    function openWs(role, playerName, isInitialConnect = true) {
+      const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      const wsUrl = `${proto}//${window.location.host}/ws/${app.roomCode}`;
+      let ws;
+      try {
+        ws = new WebSocket(wsUrl);
+      } catch (err) {
+        showToast('無法建立即時連線，請檢查網絡或使用單機模式。', 'danger');
+        return;
+      }
+      app.ws = ws;
+      updateConnIndicator('reconnecting');
+
+      ws.addEventListener('open', () => {
+        app.wsConnected = true;
+        app.reconnectAttempts = 0;
+        updateConnIndicator('online');
+        if (role === 'host') {
+          wsSend({ type: 'JOIN_HOST', clientId: app.clientId });
+          // Only push saved settings on initial lobby connect, never on reconnect
+          if (isInitialConnect) {
+            wsSend({ type: 'UPDATE_SETTINGS', settings: loadSavedSettings() });
+          }
+        } else {
+          wsSend({ type: 'JOIN_PLAYER', clientId: app.clientId, name: playerName, avatar: app.selectedAvatar });
+        }
+        clearInterval(timers.ping);
+        timers.ping = setInterval(() => {
+          wsSend({ type: 'PING' });
+          if (app.state && app.state.phase === 'PLAYING' && app.state.turnDeadline && Date.now() >= app.state.turnDeadline) {
+            wsSend({ type: 'CHECK_TIMEOUT' });
+          }
+        }, 4000);
+      });
+
+      ws.addEventListener('message', (ev) => {
+        let data;
+        try { data = JSON.parse(ev.data); } catch (_) { return; }
+        if (data.type === 'PONG') return;
+        if (data.type === 'ERROR') {
+          showToast(data.message || '操作失敗', 'danger');
+          return;
+        }
+        if (data.type === 'DRAW_EXPIRED') {
+          SFX.missedDraw();
+          showToast(data.message || '太遲啦！補牌時機已過！', 'danger');
+          return;
+        }
+        if (data.type === 'STATE') {
+          app.state = data.state;
+          app.myPlayerId = data.myPlayerId;
+          app.myHand = data.myHand || [];
+          app.isHost = Boolean(data.isHost);
+          if (data.event && data.event.kind === 'CARD_DRAWN') {
+            SFX.drawCard();
+            showToast(`🃏 ${data.event.playerName} 及時補牌！`, 'mint');
+          }
+          if (app.state.phase === 'PLAYING') requestWakeLock();
+          render();
+          scheduleOnlineHostBotIfNeeded();
+        }
+      });
+
+      ws.addEventListener('close', () => {
+        app.wsConnected = false;
+        updateConnIndicator('offline');
+        clearInterval(timers.ping);
+        if (app.mode === 'online_host' || app.mode === 'online_player') {
+          const delay = Math.min(8000, 1000 * Math.pow(1.6, app.reconnectAttempts++));
+          updateConnIndicator('reconnecting');
+          showToast('連線中斷，正在自動重連…', 'danger');
+          timers.reconnect = setTimeout(() => openWs(role, playerName, false), delay);
+        }
+      });
+
+      ws.addEventListener('error', () => {
+        updateConnIndicator('offline');
+      });
+    }
+
+    function wsSend(payload) {
+      if (app.ws && app.ws.readyState === WebSocket.OPEN) {
+        try {
+          app.ws.send(JSON.stringify(payload));
+          return true;
+        } catch (_) {}
+      }
+      if (payload && payload.type !== 'PING' && payload.type !== 'CHECK_TIMEOUT') {
+        showToast('連線中斷，請稍候重連…', 'danger');
+      }
+      return false;
+    }
+
+    function disconnectWs() {
+      timers.clearSessionTimers();
+      if (app.ws) {
+        try { app.ws.close(); } catch (_) {}
+        app.ws = null;
+      }
+      app.wsConnected = false;
+    }
+
+    function scheduleOnlineHostBotIfNeeded() {
+      timers.clearBotTimers();
+      if (app.mode !== 'online_host' || !app.state || app.state.phase !== 'PLAYING' || app.state.paused) return;
+      if (app.state.settings.drawMode === 'manual' && app.state.pendingDrawPlayerId) {
+        const pendingP = app.state.players.find((p) => p.id === app.state.pendingDrawPlayerId);
+        if (pendingP && pendingP.isBot && !pendingP.eliminated) {
+          timers.botDraw = setTimeout(() => wsSend({ type: 'RUN_BOT_DRAW' }), GAME_CONFIG.AI_DRAW_DELAY_MS);
+        }
+      }
+      const cur = app.state.players[app.state.currentPlayerIndex];
+      if (cur && cur.isBot && !cur.eliminated) {
+        timers.botTurn = setTimeout(() => wsSend({ type: 'RUN_BOT_TURN' }), GAME_CONFIG.AI_THINK_MS);
+      }
+    }
+
+    function updateConnIndicator(status) {
+      const dot = document.getElementById('nav-conn-dot');
+      if (!dot) return;
+      dot.className = 'conn-dot' + (status === 'offline' ? ' offline' : status === 'reconnecting' ? ' reconnecting' : '');
+    }
+
+    // =========================================================================
+    // 6. SETTINGS PERSISTENCE & JSON IMPORT/EXPORT
+    // =========================================================================
+    function loadSavedSettings() {
+      const defaults = {
+        drawMode: GAME_CONFIG.DEFAULT_DRAW_MODE,
+        gameMode: GAME_CONFIG.DEFAULT_GAME_MODE,
+        startingLives: GAME_CONFIG.STARTING_LIVES,
+        turnTimeoutSec: GAME_CONFIG.DEFAULT_TURN_TIMEOUT_SEC,
+      };
+      try {
+        const raw = safeStorage.get('bust99_local_settings');
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        return {
+          drawMode: parsed.drawMode === 'auto' ? 'auto' : 'manual',
+          gameMode: parsed.gameMode === 'elimination' ? 'elimination' : 'lives',
+          startingLives: Number.isInteger(parsed.startingLives) && parsed.startingLives >= 1 && parsed.startingLives <= 5 ? parsed.startingLives : 3,
+          turnTimeoutSec: Number.isInteger(parsed.turnTimeoutSec) && (parsed.turnTimeoutSec === 0 || (parsed.turnTimeoutSec >= 10 && parsed.turnTimeoutSec <= 60)) ? parsed.turnTimeoutSec : 20,
+        };
+      } catch (_) {
+        return defaults;
+      }
+    }
+
+    function applySettingsObject(newSettings) {
+      safeStorage.set('bust99_local_settings', JSON.stringify(newSettings));
+      if (app.mode === 'online_host') {
+        wsSend({ type: 'UPDATE_SETTINGS', settings: newSettings });
+      } else if (app.mode.startsWith('local_') && app.state) {
+        app.state.settings = { ...newSettings };
+        if (app.state.phase === 'LOBBY') {
+          const lives = newSettings.gameMode === 'lives' ? newSettings.startingLives : 1;
+          for (const p of app.localFullPlayers) p.lives = lives;
+        }
+        syncLocalPublicProjection();
+      }
+      showToast('✅ 設定已套用！', 'mint');
+    }
+
+    function importSettingsJsonText(text) {
+      try {
+        const parsed = JSON.parse(text);
+        const s = {
+          drawMode: parsed.drawMode === 'auto' ? 'auto' : 'manual',
+          gameMode: parsed.gameMode === 'elimination' ? 'elimination' : 'lives',
+          startingLives: Number.isInteger(Number(parsed.startingLives)) ? Math.max(1, Math.min(5, Number(parsed.startingLives))) : 3,
+          turnTimeoutSec: Number.isInteger(Number(parsed.turnTimeoutSec)) ? Number(parsed.turnTimeoutSec) : 20,
+        };
+        if (s.turnTimeoutSec !== 0 && (s.turnTimeoutSec < 10 || s.turnTimeoutSec > 60)) s.turnTimeoutSec = 20;
+        syncSettingsDialogInputs(s);
+        applySettingsObject(s);
+      } catch (_) {
+        showToast('❌ JSON 格式錯誤，請檢查內容！', 'danger');
+      }
+    }
+
+    function syncSettingsDialogInputs(s) {
+      document.getElementById('set-draw-mode').value = s.drawMode;
+      document.getElementById('set-game-mode').value = s.gameMode;
+      document.getElementById('set-lives').value = String(s.startingLives);
+      document.getElementById('set-timeout').value = String(s.turnTimeoutSec);
+    }
+
+    // =========================================================================
+    // 7. RENDER ENGINE (STRICT DOM SYNC + PRESSURE GAUGE + HEARTBEAT)
+    // =========================================================================
+    function render() {
+      if (!app.state || app.state.phase !== 'PLAYING' || app.state.currentPlayerId !== app.myPlayerId) {
+        app.pendingChoiceCard = null;
+        const choiceOv = document.getElementById('choice-overlay');
+        if (choiceOv) choiceOv.classList.add('hidden');
+      }
+      const viewHome = document.getElementById('view-home');
+      const viewLobby = document.getElementById('view-lobby');
+      const viewGame = document.getElementById('view-game');
+      const viewOver = document.getElementById('view-gameover');
+      const navPill = document.getElementById('nav-room-pill');
+      const navRoomText = document.getElementById('nav-room-text');
+
+      viewHome.classList.add('hidden');
+      viewLobby.classList.add('hidden');
+      viewGame.classList.add('hidden');
+      viewOver.classList.add('hidden');
+
+      if (app.mode === 'home' || !app.state) {
+        viewHome.classList.remove('hidden');
+        navPill.classList.add('hidden');
+        stopHeartbeatLoop();
+        return;
+      }
+
+      navPill.classList.remove('hidden');
+      if (app.mode.startsWith('online_')) {
+        navRoomText.textContent = `房號 ${app.roomCode}`;
+      } else {
+        updateConnIndicator('online');
+        navRoomText.textContent = app.mode === 'local_ai' ? '單機 AI 模式' : '輪流傳機模式';
+      }
+
+      const st = app.state;
+
+      // Audio triggers on state delta
+      if (st.lastPlay && st.lastPlay.seq !== app.lastRenderedPlaySeq) {
+        app.lastRenderedPlaySeq = st.lastPlay.seq;
+        if (st.lastPlay.actionType !== 'START_CARD') {
+          SFX.playCard(st.lastPlay.actionType);
+        }
+      }
+      if (st.lastMissedDraw && st.lastMissedDraw.seq !== app.lastRenderedMissedSeq) {
+        app.lastRenderedMissedSeq = st.lastMissedDraw.seq;
+        SFX.missedDraw();
+        showToast(`😱 ${st.lastMissedDraw.playerName} 唔記得補牌！得返 ${st.lastMissedDraw.handCount} 張手牌！`, 'danger');
+      }
+      if (st.phase !== app.lastRenderedPhase) {
+        app.lastRenderedPhase = st.phase;
+        if (st.phase === 'BUST_REVEAL') SFX.bust();
+        if (st.phase === 'GAME_OVER') SFX.victory();
+      }
+
+      if (st.phase === 'LOBBY') {
+        viewLobby.classList.remove('hidden');
+        stopHeartbeatLoop();
+        renderLobby(st);
+      } else if (st.phase === 'PLAYING' || st.phase === 'BUST_REVEAL') {
+        viewGame.classList.remove('hidden');
+        renderGameStage(st);
+        updateHeartbeatLoop(st);
+      } else if (st.phase === 'GAME_OVER') {
+        viewOver.classList.remove('hidden');
+        stopHeartbeatLoop();
+        renderGameOver(st);
+      }
+    }
+
+    function renderLobby(st) {
+      document.getElementById('lobby-count-badge').textContent = `${st.players.length} / ${GAME_CONFIG.MAX_PLAYERS} 人`;
+      const onlineInfo = document.getElementById('lobby-online-info');
+      const localSetup = document.getElementById('lobby-local-setup');
+      const hostControls = document.getElementById('lobby-host-controls');
+      const waitMsg = document.getElementById('lobby-wait-msg');
+
+      onlineInfo.classList.toggle('hidden', !app.mode.startsWith('online_'));
+      localSetup.classList.toggle('hidden', !app.mode.startsWith('local_'));
+      hostControls.classList.toggle('hidden', !app.isHost);
+      waitMsg.classList.toggle('hidden', app.isHost);
+
+      if (app.mode.startsWith('online_')) {
+        document.getElementById('lobby-room-code').textContent = app.roomCode;
+      }
+
+      const startBtn = document.getElementById('btn-lobby-start');
+      startBtn.disabled = st.players.length < GAME_CONFIG.MIN_PLAYERS;
+      startBtn.textContent = st.players.length < GAME_CONFIG.MIN_PLAYERS
+        ? `🚀 開遊戲（仲差 ${GAME_CONFIG.MIN_PLAYERS - st.players.length} 人）`
+        : `🚀 開始遊戲（${st.players.length} 人）`;
+
+      const playersEl = document.getElementById('lobby-players');
+      playersEl.innerHTML = st.players.map((p) => `
+        <div class="player-chip">
+          <span style="font-size:1.35rem;">${escapeHtml(p.avatar)}</span>
+          <span style="flex:1;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.name)}</span>
+          ${p.isBot ? '<span class="badge badge-mint">AI</span>' : ''}
+        </div>
+      `).join('');
+
+      const s = st.settings;
+      document.getElementById('lobby-settings-summary').innerHTML = `
+        <div>🃏 補牌模式：<span class="badge ${s.drawMode === 'manual' ? 'badge-coral' : 'badge-mint'}">${s.drawMode === 'manual' ? '😈 經典手動補牌（陰人版）' : '😇 自動補牌（新手版）'}</span></div>
+        <div>❤️ 賽制：<span class="badge badge-yellow">${s.gameMode === 'lives' ? `${s.startingLives} 條命計分制` : '單局淘汰制'}</span></div>
+        <div>⏱️ 出牌限時：<span class="badge badge-cobalt">${s.turnTimeoutSec > 0 ? `${s.turnTimeoutSec} 秒` : '不限時'}</span></div>
+      `;
+    }
+
+    function renderGameStage(st) {
+      // Bust Reveal Banner
+      const bustBanner = document.getElementById('bust-banner');
+      if (st.phase === 'BUST_REVEAL' && st.lastBust) {
+        bustBanner.classList.remove('hidden');
+        document.getElementById('bust-title').textContent = `${st.lastBust.playerName} 爆煲！`;
+        document.getElementById('bust-detail').textContent = `${st.lastBust.reasonText} — ${st.lastBust.eliminated ? '正式出局 💀' : `剩返 ${'❤️'.repeat(st.lastBust.livesLeft)}`}`;
+        const nextBtn = document.getElementById('btn-next-round');
+        nextBtn.classList.toggle('hidden', !app.isHost);
+      } else {
+        bustBanner.classList.add('hidden');
+      }
+
+      // Pressure Gauge & Thermometer
+      const total = st.tableTotal;
+      const panel = document.getElementById('gauge-panel');
+      panel.classList.remove('level-warm', 'level-hot', 'level-danger', 'level-critical');
+      let strokeColor = '#22C55E';
+      let statusText = '🟢 安全熱身區';
+
+      if (total >= GAME_CONFIG.PRESSURE_THRESHOLDS.CRITICAL) {
+        panel.classList.add('level-critical');
+        strokeColor = '#B91C1C';
+        statusText = '🚨 99 臨界點！一失手即爆煲！';
+      } else if (total >= GAME_CONFIG.PRESSURE_THRESHOLDS.DANGER) {
+        panel.classList.add('level-danger');
+        strokeColor = '#FF4D4D';
+        statusText = '🔥 紅色高危區！隨時爆煲！';
+      } else if (total >= GAME_CONFIG.PRESSURE_THRESHOLDS.HOT) {
+        panel.classList.add('level-hot');
+        strokeColor = '#FF8A00';
+        statusText = '🟠 壓力飆升！準備出功能牌！';
+      } else if (total >= GAME_CONFIG.PRESSURE_THRESHOLDS.WARM) {
+        panel.classList.add('level-warm');
+        strokeColor = '#EAB308';
+        statusText = '🟡 開始升溫！小心計數！';
+      }
+
+      const pct = Math.max(0, Math.min(1, total / GAME_CONFIG.MAX_TOTAL));
+      const arcLen = 408.4;
+      const arcFill = document.getElementById('gauge-arc-fill');
+      arcFill.setAttribute('stroke-dashoffset', String(arcLen * (1 - pct)));
+      arcFill.setAttribute('stroke', strokeColor);
+
+      const angle = -90 + pct * 180;
+      document.getElementById('gauge-needle').setAttribute('transform', `rotate(${angle.toFixed(1)} 160 165)`);
+      document.getElementById('gauge-number').textContent = String(total);
+      document.getElementById('gauge-status-text').textContent = statusText;
+
+      const thermo = document.getElementById('thermo-bar-fill');
+      thermo.style.width = `${(pct * 100).toFixed(1)}%`;
+      thermo.style.backgroundColor = strokeColor;
+
+      // Badges
+      document.getElementById('stage-round-badge').textContent = `第 ${st.roundNumber} 回合`;
+      document.getElementById('stage-mode-badge').textContent = st.settings.drawMode === 'manual' ? '😈 手動補牌' : '😇 自動補牌';
+      document.getElementById('stage-dir-badge').textContent = st.direction === 1 ? '↻ 順時針' : '↺ 逆時針';
+      document.getElementById('stage-deck-badge').textContent = `牌庫 ${st.drawPileCount}`;
+
+      // Last Play Spotlight
+      const lpEl = document.getElementById('last-play-banner');
+      if (st.lastPlay && st.lastPlay.card) {
+        const c = st.lastPlay.card;
+        const isRed = c.suit === '♥' || c.suit === '♦';
+        lpEl.innerHTML = `
+          <span>${escapeHtml(st.lastPlay.playerName)} 出牌：</span>
+          <span class="mini-card-pill ${isRed ? 'red' : ''}">${escapeHtml(c.suit)}${escapeHtml(c.rank)}</span>
+          <span class="badge badge-yellow">${escapeHtml(st.lastPlay.deltaLabel)}</span>
+        `;
+      }
+
+      // Turn Strip
+      const curP = st.players[st.currentPlayerIndex];
+      document.getElementById('turn-player-label').textContent = curP
+        ? `🎯 輪到：${curP.avatar} ${curP.name}${curP.id === app.myPlayerId ? '（你！）' : ''}`
+        : '—';
+      renderTurnTimer(st);
+
+      // Roster Grid
+      const rosterEl = document.getElementById('roster-grid');
+      rosterEl.innerHTML = st.players.map((p, idx) => {
+        const isActive = st.phase === 'PLAYING' && idx === st.currentPlayerIndex && !p.eliminated;
+        const needsDraw = st.settings.drawMode === 'manual' && st.pendingDrawPlayerId === p.id && !p.eliminated;
+        const hearts = p.eliminated ? '💀 出局' : '❤️'.repeat(Math.max(0, p.lives));
+        return `
+          <div class="roster-card ${isActive ? 'active-turn' : ''} ${p.eliminated ? 'eliminated' : ''} ${needsDraw ? 'needs-draw' : ''}">
+            <div class="roster-head">
+              <span>${escapeHtml(p.avatar)} ${escapeHtml(p.name)}</span>
+              <span class="badge tabular">🃏 ${p.handCount}</span>
+            </div>
+            <div class="roster-meta">
+              <span>${hearts}</span>
+              <span class="tabular">${p.score} 分</span>
+            </div>
+            ${needsDraw ? '<div class="badge badge-coral" style="font-size:0.75rem;">⚠️ 未補牌！</div>' : ''}
+            ${!p.connected && !p.isBot ? '<div class="badge" style="font-size:0.72rem;">📡 斷線重連中</div>' : ''}
+          </div>
+        `;
+      }).join('');
+
+      // Event Log
+      const logEl = document.getElementById('event-log');
+      logEl.innerHTML = (st.eventLog || []).slice().reverse().map((e) => `<div>${escapeHtml(e.text)}</div>`).join('');
+
+      // Hand Dock
+      renderHandDock(st);
+    }
+
+    function renderHandDock(st) {
+      const dock = document.getElementById('hand-dock');
+      const privacyOverlay = document.getElementById('privacy-overlay');
+      const shouldShowHand =
+        st.phase === 'PLAYING' &&
+        (app.mode === 'online_player' || app.mode === 'local_ai' || app.mode === 'local_pass') &&
+        Boolean(app.myPlayerId);
+
+      if (!shouldShowHand) {
+        dock.classList.add('hidden');
+        privacyOverlay.classList.add('hidden');
+        return;
+      }
+
+      const myObj = st.players.find((p) => p.id === app.myPlayerId);
+      if (!myObj || myObj.eliminated) {
+        dock.classList.remove('hidden');
+        privacyOverlay.classList.add('hidden');
+        document.getElementById('draw-urgent-box').classList.add('hidden');
+        document.getElementById('hand-owner-label').textContent = '💀 你已出局・觀戰中';
+        document.getElementById('hand-cards').innerHTML = '';
+        document.getElementById('btn-surrender-bust').classList.add('hidden');
+        document.getElementById('btn-pass-handover').classList.add('hidden');
+        return;
+      }
+
+      // Pass-and-Play privacy curtain check
+      if (app.mode === 'local_pass' && !app.passAwaitingHandoverFromId && app.passPrivacyAckPlayerId !== app.myPlayerId) {
+        privacyOverlay.classList.remove('hidden');
+        document.getElementById('privacy-title').textContent = `請將手機交俾 ${myObj.avatar} ${myObj.name}`;
+        dock.classList.add('hidden');
+        return;
+      }
+      privacyOverlay.classList.add('hidden');
+      dock.classList.remove('hidden');
+
+      const isMyTurn = st.currentPlayerId === app.myPlayerId && !app.passAwaitingHandoverFromId;
+      const needManualDraw = st.settings.drawMode === 'manual' && st.pendingDrawPlayerId === app.myPlayerId;
+
+      document.getElementById('draw-urgent-box').classList.toggle('hidden', !needManualDraw);
+      document.getElementById('btn-pass-handover').classList.toggle('hidden', !(app.mode === 'local_pass' && app.passAwaitingHandoverFromId === app.myPlayerId));
+
+      document.getElementById('hand-owner-label').textContent = isMyTurn
+        ? `🔥 輪到 ${myObj.name} 出牌！（點選一張牌）`
+        : (needManualDraw ? `⚡ ${myObj.name}：快啲撳上面「抽牌」！` : `🎴 ${myObj.name} 嘅手牌（等待其他玩家…）`);
+
+      // Check if player has any safe card on their turn
+      const anySafe = app.myHand.some((c) => !cardWillBust(c, st.tableTotal));
+      document.getElementById('btn-surrender-bust').classList.toggle('hidden', !(isMyTurn && !anySafe));
+
+      const cardsEl = document.getElementById('hand-cards');
+      cardsEl.innerHTML = '';
+      for (const card of app.myHand) {
+        const isRed = card.suit === '♥' || card.suit === '♦';
+        const bustRisk = isMyTurn && cardWillBust(card, st.tableTotal);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `play-card ${isRed ? 'red-suit' : ''} ${card.isSpecial ? 'special-card' : ''} ${bustRisk ? 'will-bust' : ''}`;
+        btn.disabled = !isMyTurn || st.paused;
+        btn.innerHTML = `
+          <div class="card-corner"><span>${escapeHtml(card.rank)}</span><span>${escapeHtml(card.suit)}</span></div>
+          <div class="card-center">${escapeHtml(card.suit)}${escapeHtml(card.rank)}</div>
+          <div class="card-effect-tag">${bustRisk ? '💥 會爆煲！' : escapeHtml(cardEffectBadge(card))}</div>
+        `;
+        btn.addEventListener('click', () => handleHandCardClick(card));
+        cardsEl.appendChild(btn);
+      }
+    }
+
+    function renderTurnTimer(st) {
+      const el = document.getElementById('turn-timer-label');
+      if (!el) return;
+      if (st.phase !== 'PLAYING') { el.textContent = '⏱️ --'; return; }
+      if (st.paused) { el.textContent = '⏸️ 暫停中'; return; }
+      if (!st.turnDeadline || st.settings.turnTimeoutSec === 0) { el.textContent = '⏱️ 不限時'; return; }
+      const remSec = Math.max(0, Math.ceil((st.turnDeadline - Date.now()) / 1000));
+      el.textContent = `⏱️ ${remSec}s`;
+    }
+
+    function renderGameOver(st) {
+      const top = st.rankings[0];
+      document.getElementById('gameover-winner-title').textContent = top
+        ? `🏆 冠軍：${top.avatar} ${top.name}！`
+        : '🏆 遊戲結束！';
+      document.getElementById('podium-list').innerHTML = st.rankings.map((r) => `
+        <div class="podium-row ${r.rank === 1 ? 'rank-1' : ''}">
+          <span>#${r.rank} ${escapeHtml(r.avatar)} ${escapeHtml(r.name)}</span>
+          <span class="tabular">${r.eliminated ? '💀 出局' : '❤️'.repeat(r.lives)} · ${r.score} 分</span>
+        </div>
+      `).join('');
+      document.getElementById('btn-play-again').classList.toggle('hidden', !app.isHost);
+    }
+
+    // Dynamic heartbeat loop when total >= 80
+    let currentHeartbeatMs = 0;
+    function stopHeartbeatLoop() {
+      if (timers.heartbeat) { clearInterval(timers.heartbeat); timers.heartbeat = null; }
+      currentHeartbeatMs = 0;
+    }
+
+    function updateHeartbeatLoop(st) {
+      if (st.phase !== 'PLAYING' || st.paused || st.tableTotal < 80) {
+        stopHeartbeatLoop();
+        return;
+      }
+      const targetMs = st.tableTotal >= 95 ? 550 : st.tableTotal >= 90 ? 800 : 1200;
+      if (currentHeartbeatMs !== targetMs) {
+        stopHeartbeatLoop();
+        currentHeartbeatMs = targetMs;
+        timers.heartbeat = setInterval(() => {
+          if (app.state && app.state.phase === 'PLAYING' && !app.state.paused && app.state.tableTotal >= 80) {
+            SFX.heartbeat();
+          }
+        }, targetMs);
+      }
+    }
+
+    // =========================================================================
+    // 8. USER INTERACTION HANDLERS
+    // =========================================================================
+    function handleHandCardClick(card) {
+      if (!app.state || app.state.phase !== 'PLAYING') return;
+      if (card.rank === 'Q' || card.rank === 'J') {
+        app.pendingChoiceCard = card;
+        const delta = card.rank === 'Q' ? 20 : 10;
+        const curT = app.state.tableTotal;
+        const plusRes = curT + delta;
+        const minusRes = Math.max(0, curT - delta);
+        document.getElementById('choice-title').textContent = `出咗 ${card.suit}${card.rank}！揀加減：`;
+        document.getElementById('choice-desc').textContent = `目前總分 ${curT} → 揀 +${delta} 變 ${plusRes}${plusRes > 99 ? '（會爆煲！）' : ''}，揀 -${delta} 變 ${minusRes}`;
+        document.getElementById('btn-choice-plus').textContent = `+${delta}（變 ${plusRes}）`;
+        document.getElementById('btn-choice-minus').textContent = `-${delta}（變 ${minusRes}）`;
+        document.getElementById('choice-overlay').classList.remove('hidden');
+        return;
+      }
+      dispatchPlayCard(card.id, null);
+    }
+
+    function dispatchPlayCard(cardId, choice) {
+      if (app.mode.startsWith('online_')) {
+        const sent = wsSend({ type: 'PLAY_CARD', cardId, choice, expectedTurnSeq: app.state.turnSeq });
+        if (!sent) return;
+      }
+      // Dismiss choice overlay BEFORE animating/updating local state
+      document.getElementById('choice-overlay').classList.add('hidden');
+      app.pendingChoiceCard = null;
+      if (!app.mode.startsWith('online_')) {
+        localPlayCard(app.myPlayerId, cardId, choice);
+      }
+    }
+
+    function openHostDialog() {
+      const dlg = document.getElementById('dialog-host');
+      const list = document.getElementById('host-player-list');
+      if (!app.state || !app.isHost) {
+        list.innerHTML = '<p style="font-weight:700;color:var(--text-muted);">目前未以主持身份開房，請先開啟大螢幕房間或單機模式。</p>';
+      } else {
+        list.innerHTML = app.state.players.map((p) => `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;border:2.5px solid #111;border-radius:10px;background:var(--bg-page);">
+            <span style="font-weight:900;">${escapeHtml(p.avatar)} ${escapeHtml(p.name)} (${p.lives}命 / ${p.score}分)</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-mint" type="button" data-ov="ADJUST_LIVES" data-pid="${escapeHtml(p.id)}" data-delta="1">+1命</button>
+              <button class="btn btn-sm btn-coral" type="button" data-ov="ADJUST_LIVES" data-pid="${escapeHtml(p.id)}" data-delta="-1">-1命</button>
+              <button class="btn btn-sm btn-yellow" type="button" data-ov="ADJUST_SCORE" data-pid="${escapeHtml(p.id)}" data-delta="10">+10分</button>
+              <button class="btn btn-sm" type="button" data-ov="KICK_PLAYER" data-pid="${escapeHtml(p.id)}">踢走</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      dlg.showModal();
+    }
+
+    function dispatchHostOverride(action, extra = {}) {
+      if (!app.state || !app.isHost) return;
+      if (app.mode.startsWith('online_')) {
+        wsSend({ type: 'HOST_OVERRIDE', action, ...extra });
+      } else {
+        applyLocalHostOverride(action, extra);
+      }
+      if (document.getElementById('dialog-host').open) {
+        openHostDialog();
+      }
+    }
+
+    function applyLocalHostOverride(action, extra) {
+      const st = app.state;
+      if (action === 'ADJUST_LIVES') {
+        const p = app.localFullPlayers.find((x) => x.id === extra.playerId);
+        if (!p) return;
+        p.lives = Math.max(0, Math.min(9, p.lives + (extra.delta || 0)));
+        p.eliminated = p.lives <= 0;
+        if (p.eliminated && st.pendingDrawPlayerId === p.id) {
+          st.pendingDrawPlayerId = null;
+        }
+        if (st.phase === 'PLAYING' && app.localFullPlayers.filter((x) => !x.eliminated).length <= 1) {
+          localEnterGameOver(); return;
+        }
+        if (st.phase === 'PLAYING' && app.localFullPlayers[st.currentPlayerIndex]?.eliminated) {
+          st.turnSeq += 1;
+          st.currentPlayerIndex = localGetNextAliveIndex(st.currentPlayerIndex, 1);
+          localResetDeadline();
+        }
+        syncLocalPublicProjection();
+        scheduleLocalBotIfNeeded();
+      } else if (action === 'ADJUST_SCORE') {
+        const p = app.localFullPlayers.find((x) => x.id === extra.playerId);
+        if (!p) return;
+        p.score = Math.max(0, p.score + (extra.delta || 0));
+        syncLocalPublicProjection();
+      } else if (action === 'FORCE_SKIP' && st.phase === 'PLAYING') {
+        st.turnSeq += 1;
+        st.pendingDrawPlayerId = null;
+        st.currentPlayerIndex = localGetNextAliveIndex(st.currentPlayerIndex, 1);
+        localResetDeadline();
+        syncLocalPublicProjection();
+        scheduleLocalBotIfNeeded();
+      } else if (action === 'TOGGLE_PAUSE' && st.phase === 'PLAYING') {
+        if (!st.paused) {
+          st.paused = true;
+          st.pausedRemainingMs = st.turnDeadline ? Math.max(1000, st.turnDeadline - Date.now()) : null;
+          st.turnDeadline = null;
+          timers.clearBotTimers();
+        } else {
+          st.paused = false;
+          if (st.settings.turnTimeoutSec > 0) {
+            st.turnDeadline = Date.now() + (st.pausedRemainingMs || st.settings.turnTimeoutSec * 1000);
+          }
+          st.pausedRemainingMs = null;
+          scheduleLocalBotIfNeeded();
+        }
+        syncLocalPublicProjection();
+      } else if (action === 'KICK_PLAYER') {
+        const idx = app.localFullPlayers.findIndex((x) => x.id === extra.playerId);
+        if (idx < 0) return;
+        const wasCurrent = idx === st.currentPlayerIndex;
+        const [removed] = app.localFullPlayers.splice(idx, 1);
+        if (st.pendingDrawPlayerId === removed.id) st.pendingDrawPlayerId = null;
+        if (app.localFullPlayers.length === 0) {
+          st.phase = 'LOBBY';
+          st.currentPlayerIndex = 0;
+        } else {
+          if (idx < st.currentPlayerIndex) {
+            st.currentPlayerIndex = Math.max(0, st.currentPlayerIndex - 1);
+          } else if (wasCurrent && st.direction === -1) {
+            st.currentPlayerIndex = (idx - 1 + app.localFullPlayers.length) % app.localFullPlayers.length;
+          } else if (st.currentPlayerIndex >= app.localFullPlayers.length) {
+            st.currentPlayerIndex = 0;
+          }
+          if (st.phase === 'PLAYING') {
+            if (app.localFullPlayers.filter((x) => !x.eliminated).length <= 1) {
+              localEnterGameOver(); return;
+            }
+            if (app.localFullPlayers[st.currentPlayerIndex]?.eliminated) {
+              st.currentPlayerIndex = localGetNextAliveIndex(st.currentPlayerIndex, 1);
+            }
+            if (wasCurrent) {
+              st.turnSeq += 1;
+              localResetDeadline();
+            }
+          }
+        }
+        syncLocalPublicProjection();
+        scheduleLocalBotIfNeeded();
+      } else if (action === 'FORCE_END_GAME') {
+        localEnterGameOver();
+      } else if (action === 'RESET_LOBBY') {
+        timers.clearBotTimers();
+        st.phase = 'LOBBY';
+        const lives = st.settings.gameMode === 'lives' ? st.settings.startingLives : 1;
+        for (const p of app.localFullPlayers) { p.lives = lives; p.score = 0; p.eliminated = false; p.hand = []; }
+        syncLocalPublicProjection();
+      }
+    }
+
+    function openQrDialog() {
+      const dlg = document.getElementById('dialog-qr');
+      const box = document.getElementById('qr-container');
+      const shareUrl = (() => {
+        try {
+          const u = new URL(window.location.href);
+          if (app.roomCode && app.roomCode !== 'LOCAL') {
+            u.searchParams.set('room', app.roomCode);
+            u.searchParams.delete('role');
+          }
+          return u.toString();
+        } catch (_) {
+          return window.location.href;
+        }
+      })();
+
+      document.getElementById('qr-room-label').textContent = app.roomCode && app.roomCode !== 'LOCAL'
+        ? `房號：${app.roomCode}`
+        : '掃描開啟《爆煲九十九》';
+      document.getElementById('qr-url-text').textContent = shareUrl;
+      box.innerHTML = '';
+
+      if (typeof window.QRCode === 'function') {
+        try {
+          new window.QRCode(box, { text: shareUrl, width: 220, height: 220, colorDark: '#111111', colorLight: '#FFFFFF' });
+        } catch (_) {
+          box.innerHTML = '<div style="padding:18px;font-weight:900;">請複製下方連結分享俾團友</div>';
+        }
+      } else {
+        box.innerHTML = '<div style="padding:18px;font-weight:900;">（離線模式：請使用下方連結）</div>';
+      }
+      dlg.showModal();
+    }
+
+    // =========================================================================
+    // 9. INIT & EVENT BINDING
+    // =========================================================================
+    function init() {
+      app.clientId = getOrCreateClientId();
+
+      // Avatar picker
+      const picker = document.getElementById('join-avatar-picker');
+      GAME_CONFIG.AVATARS.forEach((emo, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'avatar-opt' + (idx === 0 ? ' selected' : '');
+        b.textContent = emo;
+        b.addEventListener('click', () => {
+          app.selectedAvatar = emo;
+          picker.querySelectorAll('.avatar-opt').forEach((x) => x.classList.remove('selected'));
+          b.classList.add('selected');
+        });
+        picker.appendChild(b);
+      });
+
+      // Sound button initial state
+      document.getElementById('btn-sound-toggle').textContent = SFX.isMuted() ? '🔇 音效：關' : '🔊 音效：開';
+
+      // Navbar buttons
+      document.getElementById('btn-qr').addEventListener('click', openQrDialog);
+      document.getElementById('btn-rules').addEventListener('click', () => document.getElementById('dialog-rules').showModal());
+      document.getElementById('btn-settings').addEventListener('click', () => {
+        syncSettingsDialogInputs(app.state ? app.state.settings : loadSavedSettings());
+        document.getElementById('dialog-settings').showModal();
+      });
+      document.getElementById('btn-host').addEventListener('click', openHostDialog);
+      document.getElementById('btn-restart').addEventListener('click', () => {
+        if (app.mode === 'home') return;
+        if (!window.confirm('確定要重開並返回主頁？目前房間進度會中止。')) return;
+        disconnectWs();
+        app.mode = 'home';
+        app.state = null;
+        app.roomCode = '';
+        render();
+      });
+
+      // Dialog close buttons + light-dismiss on backdrop click
+      document.querySelectorAll('[data-close-dialog]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-close-dialog');
+          const d = document.getElementById(id);
+          if (d && d.open) d.close();
+        });
+      });
+      document.querySelectorAll('dialog.comic-dialog').forEach((dlg) => {
+        dlg.addEventListener('click', (e) => {
+          if (e.target === dlg) dlg.close();
+        });
+      });
+
+      // Home actions
+      document.getElementById('btn-create-online').addEventListener('click', () => {
+        const code = generateRoomCode();
+        connectOnline('host', code);
+      });
+
+      document.getElementById('btn-join-online').addEventListener('click', () => {
+        const code = document.getElementById('join-room-input').value.trim().toUpperCase();
+        const name = document.getElementById('join-name-input').value.trim();
+        if (!code || code.length < 3) { showToast('請輸入有效房號！', 'danger'); return; }
+        if (!name) { showToast('請輸入你嘅暱稱！', 'danger'); return; }
+        safeStorage.set('bust99_last_name', name);
+        connectOnline('player', code, name);
+      });
+
+      document.getElementById('btn-start-local-ai').addEventListener('click', () => {
+        disconnectWs();
+        app.mode = 'local_ai';
+        createLocalState('local_ai');
+      });
+
+      document.getElementById('btn-start-local-pass').addEventListener('click', () => {
+        disconnectWs();
+        app.mode = 'local_pass';
+        createLocalState('local_pass');
+      });
+
+      // Lobby actions
+      document.getElementById('btn-lobby-show-qr').addEventListener('click', openQrDialog);
+      document.getElementById('btn-lobby-open-settings').addEventListener('click', () => {
+        syncSettingsDialogInputs(app.state ? app.state.settings : loadSavedSettings());
+        document.getElementById('dialog-settings').showModal();
+      });
+
+      document.getElementById('btn-lobby-start').addEventListener('click', () => {
+        if (app.mode === 'online_host') wsSend({ type: 'START_GAME' });
+        else if (app.mode.startsWith('local_')) localStartGame();
+      });
+
+      document.getElementById('btn-lobby-add-bot').addEventListener('click', () => {
+        if (app.mode === 'online_host') {
+          wsSend({ type: 'ADD_BOT' });
+        } else if (app.mode.startsWith('local_')) {
+          if (app.localFullPlayers.length >= GAME_CONFIG.MAX_PLAYERS) { showToast('已達人數上限！', 'danger'); return; }
+          const n = app.localFullPlayers.filter((p) => p.isBot).length + 1;
+          const lives = app.state.settings.gameMode === 'lives' ? app.state.settings.startingLives : 1;
+          app.localFullPlayers.push({
+            id: `bot_${Date.now()}_${n}`, name: `AI ${n}號`, avatar: GAME_CONFIG.AVATARS[n % GAME_CONFIG.AVATARS.length],
+            isBot: true, connected: true, lives, score: 0, eliminated: false, hand: [],
+          });
+          syncLocalPublicProjection();
+        }
+      });
+
+      document.getElementById('btn-lobby-remove-bot').addEventListener('click', () => {
+        if (app.mode === 'online_host') {
+          wsSend({ type: 'REMOVE_BOT' });
+        } else if (app.mode.startsWith('local_')) {
+          const idx = app.localFullPlayers.map((p, i) => (p.isBot ? i : -1)).filter((i) => i >= 0).pop();
+          if (idx !== undefined && idx >= 0) {
+            app.localFullPlayers.splice(idx, 1);
+            syncLocalPublicProjection();
+          }
+        }
+      });
+
+      document.getElementById('btn-local-add-human').addEventListener('click', () => {
+        if (!app.mode.startsWith('local_')) return;
+        if (app.localFullPlayers.length >= GAME_CONFIG.MAX_PLAYERS) { showToast('已達人數上限！', 'danger'); return; }
+        const inp = document.getElementById('local-add-name');
+        const name = inp.value.trim() || `玩家 ${app.localFullPlayers.length + 1}`;
+        const lives = app.state.settings.gameMode === 'lives' ? app.state.settings.startingLives : 1;
+        app.localFullPlayers.push({
+          id: `hp_${Date.now()}_${app.localFullPlayers.length}`,
+          name, avatar: GAME_CONFIG.AVATARS[app.localFullPlayers.length % GAME_CONFIG.AVATARS.length],
+          isBot: false, connected: true, lives, score: 0, eliminated: false, hand: [],
+        });
+        inp.value = '';
+        syncLocalPublicProjection();
+      });
+
+      document.getElementById('btn-local-add-bot').addEventListener('click', () => {
+        document.getElementById('btn-lobby-add-bot').click();
+      });
+
+      // Game Stage actions
+      document.getElementById('btn-sound-toggle').addEventListener('click', (e) => {
+        const muted = SFX.toggleMute();
+        e.currentTarget.textContent = muted ? '🔇 音效：關' : '🔊 音效：開';
+      });
+
+      document.getElementById('btn-draw-card').addEventListener('click', () => {
+        if (app.mode.startsWith('online_')) wsSend({ type: 'DRAW_CARD' });
+        else if (app.mode.startsWith('local_')) localDrawCard(app.myPlayerId);
+      });
+
+      document.getElementById('btn-pass-handover').addEventListener('click', () => {
+        if (app.mode === 'local_pass') {
+          app.passAwaitingHandoverFromId = null;
+          app.passPrivacyAckPlayerId = null;
+          syncLocalPublicProjection();
+        }
+      });
+
+      document.getElementById('btn-surrender-bust').addEventListener('click', () => {
+        if (app.mode.startsWith('online_')) wsSend({ type: 'SURRENDER_BUST' });
+        else if (app.mode.startsWith('local_')) {
+          const cur = app.localFullPlayers[app.state.currentPlayerIndex];
+          if (cur) localResolveBust(cur, 'NO_SAFE_CARD', null, app.state.tableTotal);
+        }
+      });
+
+      document.getElementById('btn-next-round').addEventListener('click', () => {
+        if (app.mode === 'online_host') wsSend({ type: 'NEXT_ROUND' });
+        else if (app.mode.startsWith('local_')) {
+          const bIdx = app.state.lastBust ? app.localFullPlayers.findIndex((p) => p.id === app.state.lastBust.playerId) : 0;
+          localStartRound(localGetNextAliveIndex(bIdx >= 0 ? bIdx : 0, 1));
+        }
+      });
+
+      // Q/J Choice Modal
+      document.getElementById('btn-choice-plus').addEventListener('click', () => {
+        if (!app.pendingChoiceCard) return;
+        const deltaStr = app.pendingChoiceCard.rank === 'Q' ? '+20' : '+10';
+        dispatchPlayCard(app.pendingChoiceCard.id, deltaStr);
+      });
+      document.getElementById('btn-choice-minus').addEventListener('click', () => {
+        if (!app.pendingChoiceCard) return;
+        const deltaStr = app.pendingChoiceCard.rank === 'Q' ? '-20' : '-10';
+        dispatchPlayCard(app.pendingChoiceCard.id, deltaStr);
+      });
+      document.getElementById('btn-choice-cancel').addEventListener('click', () => {
+        app.pendingChoiceCard = null;
+        document.getElementById('choice-overlay').classList.add('hidden');
+      });
+
+      // Privacy Curtain
+      document.getElementById('btn-privacy-reveal').addEventListener('click', () => {
+        app.passPrivacyAckPlayerId = app.myPlayerId;
+        render();
+      });
+
+      // Game Over buttons
+      document.getElementById('btn-play-again').addEventListener('click', () => {
+        if (app.mode === 'online_host') wsSend({ type: 'START_GAME' });
+        else if (app.mode.startsWith('local_')) localStartGame();
+      });
+      document.getElementById('btn-back-home').addEventListener('click', () => {
+        disconnectWs();
+        app.mode = 'home';
+        app.state = null;
+        render();
+      });
+
+      // Settings Dialog
+      document.getElementById('btn-save-settings').addEventListener('click', () => {
+        const newS = {
+          drawMode: document.getElementById('set-draw-mode').value,
+          gameMode: document.getElementById('set-game-mode').value,
+          startingLives: Number(document.getElementById('set-lives').value),
+          turnTimeoutSec: Number(document.getElementById('set-timeout').value),
+        };
+        applySettingsObject(newS);
+        document.getElementById('dialog-settings').close();
+      });
+
+      document.getElementById('btn-export-config').addEventListener('click', () => {
+        const s = app.state ? app.state.settings : loadSavedSettings();
+        const blob = new Blob([JSON.stringify(s, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'bust-99-settings.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+
+      document.getElementById('btn-import-config-prompt').addEventListener('click', () => {
+        const raw = window.prompt('貼上 JSON 設定內容：');
+        if (raw) importSettingsJsonText(raw);
+      });
+
+      // Drag-and-drop & paste JSON inside settings dialog
+      const dz = document.getElementById('config-drop-zone');
+      dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+      dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+      dz.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dz.classList.remove('dragover');
+        const file = e.dataTransfer?.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => importSettingsJsonText(String(reader.result || ''));
+        reader.readAsText(file);
+      });
+
+      document.addEventListener('paste', (e) => {
+        if (!document.getElementById('dialog-settings').open) return;
+        const txt = e.clipboardData?.getData('text');
+        if (txt && txt.trim().startsWith('{')) {
+          importSettingsJsonText(txt);
+        }
+      });
+
+      // Copy QR URL
+      document.getElementById('btn-copy-url').addEventListener('click', async () => {
+        const txt = document.getElementById('qr-url-text').textContent;
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast('📋 已複製連結！', 'mint');
+        } catch (_) {
+          showToast('請手動複製上方連結');
+        }
+      });
+
+      // Host Override Dialog events
+      document.getElementById('host-btn-pause').addEventListener('click', () => dispatchHostOverride('TOGGLE_PAUSE'));
+      document.getElementById('host-btn-skip').addEventListener('click', () => dispatchHostOverride('FORCE_SKIP'));
+      document.getElementById('host-btn-end').addEventListener('click', () => {
+        dispatchHostOverride('FORCE_END_GAME');
+        document.getElementById('dialog-host').close();
+      });
+      document.getElementById('host-btn-reset-lobby').addEventListener('click', () => {
+        dispatchHostOverride('RESET_LOBBY');
+        document.getElementById('dialog-host').close();
+      });
+      document.getElementById('host-player-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-ov]');
+        if (!btn) return;
+        dispatchHostOverride(btn.getAttribute('data-ov'), {
+          playerId: btn.getAttribute('data-pid'),
+          delta: Number(btn.getAttribute('data-delta') || 0),
+        });
+      });
+
+      // Keyboard Shortcuts (STRICTLY SUPPRESSED INSIDE INPUTS)
+      document.addEventListener('keydown', (e) => {
+        const active = document.activeElement;
+        if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT' || active.isContentEditable)) {
+          return;
+        }
+        if (e.key === 'Escape') {
+          if (!document.getElementById('choice-overlay').classList.contains('hidden')) {
+            app.pendingChoiceCard = null;
+            document.getElementById('choice-overlay').classList.add('hidden');
+          }
+          return;
+        }
+        if (e.code === 'Space' && app.isHost && app.state && app.state.phase === 'PLAYING') {
+          e.preventDefault();
+          dispatchHostOverride('TOGGLE_PAUSE');
+        } else if (e.key === 'ArrowRight' && app.isHost && app.state && app.state.phase === 'BUST_REVEAL') {
+          e.preventDefault();
+          document.getElementById('btn-next-round').click();
+        }
+      });
+
+      // UI 1-second timer tick (local timeout enforcement + display countdown)
+      timers.uiTick = setInterval(() => {
+        if (!app.state || app.state.phase !== 'PLAYING') return;
+        renderTurnTimer(app.state);
+        if (app.mode.startsWith('local_') && !app.state.paused && app.state.turnDeadline && Date.now() >= app.state.turnDeadline) {
+          const cur = app.localFullPlayers[app.state.currentPlayerIndex];
+          if (cur && !cur.eliminated) {
+            localResolveBust(cur, 'TIMEOUT', null, app.state.tableTotal);
+          }
+        }
+      }, 300);
+
+      // Prefill room code & last nickname from URL/storage
+      const params = new URLSearchParams(window.location.search);
+      const urlRoom = (params.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+      const lastName = safeStorage.get('bust99_last_name', '');
+      if (lastName) document.getElementById('join-name-input').value = lastName;
+      if (urlRoom) {
+        document.getElementById('join-room-input').value = urlRoom;
+        if (params.get('role') === 'host') {
+          connectOnline('host', urlRoom);
+        } else {
+          document.getElementById('join-name-input').focus();
+        }
+      }
+
+      render();
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script></body></html>
