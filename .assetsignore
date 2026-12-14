@@ -12,4 +12,5 @@ package-lock.json
 *.mjs
 .git
 .github
+.wrangler
 node_modules
